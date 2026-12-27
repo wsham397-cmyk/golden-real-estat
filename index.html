@@ -51,7 +51,91 @@ checkSession().catch(error => {
 
 loadProperties().catch(error => {
   console.error("خطأ في تحميل العقارات:", error);
-  el("properties").innerHTML =
+  el("statViews").textContent=views.length;
+
+if(a.error){
+  el("adminAppointments").textContent=
+    "خطأ في تحميل طلبات المعاينة: "+a.error.message;
+}else{
+  el("adminAppointments").innerHTML=appointments.length
+    ?appointments.map(x=>`
+      <div class="record">
+        <b>العقار: ${safe(x.property_title)}</b><br>
+        الاسم: ${safe(x.customer_name)}<br>
+        الهاتف: ${safe(x.phone)}<br>
+        التاريخ: ${safe(x.appointment_date)}<br>
+        الوقت: ${safe(x.appointment_time)}<br>
+        الملاحظات: ${safe(x.notes||"لا يوجد")}<br>
+        <b>الحالة: ${safe(x.status||"جديد")}</b>
+        <div class="actions">
+          <button onclick="updateAppointmentStatus('${safe(x.id)}','مؤكد')">تأكيد الموعد</button>
+          <button onclick="updateAppointmentStatus('${safe(x.id)}','تمت المعاينة')">تمت المعاينة</button>
+          <button class="danger" onclick="updateAppointmentStatus('${safe(x.id)}','ملغي')">إلغاء الموعد</button>
+          <a class="share" href="${appointmentWhatsApp(x.phone)}" target="_blank" rel="noopener">تواصل واتساب</a>
+        </div>
+      </div>
+    `).join("")
+    :"لا توجد طلبات معاينة حالياً.";
+}
+
+el("adminRequests").innerHTML=r.error
+  ?"خطأ في تحميل الطلبات: "+safe(r.error.message)
+  :requests.length
+    ?requests.map(x=>`
+      <div class="record">
+        <b>${safe(x.request_type||"طلب خدمة")}</b><br>
+        الاسم: ${safe(x.customer_name)}<br>
+        الهاتف: ${safe(x.phone)}<br>
+        الموقع: ${safe(x.location||"غير محدد")}<br>
+        التفاصيل: ${safe(x.details||"لا يوجد")}<br>
+        الميزانية: ${safe(x.budget||"غير محددة")}
+        <div class="actions">
+          <a class="share" href="${appointmentWhatsApp(x.phone)}" target="_blank" rel="noopener">تواصل واتساب</a>
+        </div>
+      </div>
+    `).join("")
+    :"لا توجد طلبات خدمات حالياً.";
+
+el("adminCustomers").innerHTML=c.error
+  ?"خطأ في تحميل بيانات الزبائن: "+safe(c.error.message)
+  :customers.length
+    ?customers.map(x=>`
+      <div class="record">
+        <b>${safe(x.name)}</b><br>
+        الهاتف: ${safe(x.phone)}<br>
+        الاهتمام: ${safe(x.interest)}<br>
+        المنطقة: ${safe(x.location||"غير محددة")}<br>
+        الميزانية: ${safe(x.budget||"غير محددة")}<br>
+        ملاحظات: ${safe(x.notes||"لا يوجد")}
+        <div class="actions">
+          <a class="share" href="${appointmentWhatsApp(x.phone)}" target="_blank" rel="noopener">تواصل واتساب</a>
+        </div>
+      </div>
+    `).join("")
+    :"لا توجد بيانات زبائن حالياً.";
+}
+
+window.addEventListener("error",function(event){
+  console.error("خطأ في الموقع:",event.message);
+});
+
+window.addEventListener("unhandledrejection",function(event){
+  console.error("خطأ في الاتصال:",event.reason);
+});
+
+checkSession().catch(error=>{
+  console.error("خطأ في جلسة الإدارة:",error);
+});
+
+loadProperties().catch(error=>{
+  console.error("خطأ في تحميل العقارات:",error);
+  el("properties").innerHTML=
+    "<p>تعذر الاتصال بالخادم. يرجى تحديث الصفحة والمحاولة مجدداً.</p>";
+});
+
+</script>
+</body>
+</html>
     "<p>تعذر الاتصال بالخادم. يرجى تحديث الصفحة والمحاولة مجدداً.</p>";
 });
 
