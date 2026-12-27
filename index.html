@@ -1,6 +1,38 @@
 
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" async function loadAdminData(){
+  if(!currentUser)return;
+
+  const box=el("adminAppointments");
+  box.innerHTML="جاري تحميل طلبات المعاينة...";
+
+  const {data,error}=await adminDB
+    .from("appointments")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    box.innerHTML="خطأ في تحميل الطلبات: "+safe(error.message);
+    return;
+  }
+
+  const appointments=data||[];
+  el("statAppointments").textContent=appointments.length;
+
+  box.innerHTML=appointments.length
+    ?appointments.map(x=>`
+      <div class="record">
+        <b>العقار: ${safe(x.property_title)}</b><br>
+        الاسم: ${safe(x.customer_name)}<br>
+        الهاتف: ${safe(x.phone)}<br>
+        التاريخ: ${safe(x.appointment_date)}<br>
+        الوقت: ${safe(x.appointment_time)}<br>
+        الملاحظات: ${safe(x.notes||"لا يوجد")}<br>
+        الحالة: ${safe(x.status||"جديد")}
+      </div>
+    `).join("")
+    :"لا توجد طلبات معاينة مسجلة.";
+}="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
