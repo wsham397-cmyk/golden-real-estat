@@ -41,87 +41,87 @@ a{color:#e6bd60;text-decoration:none}
 <body>
 
 <header>
-  <div class="logo">المكتب الذهبي للعقارات</div>
-  <p>يطا | مصداقية • أمانة • ثقة</p>
-  <p>بيع وشراء وتأجير وتخمين العقارات</p>
+<div class="logo">المكتب الذهبي للعقارات</div>
+<p>يطا | مصداقية • أمانة • ثقة</p>
+<p>بيع وشراء وتأجير وتخمين العقارات</p>
 </header>
 
 <div class="container">
-  <button type="button" onclick="showLogin()">دخول الإدارة</button>
+<button type="button" onclick="showLogin()">دخول الإدارة</button>
 
-  <div id="loginBox">
-    <h2>دخول المدير</h2>
-    <input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="username">
-    <input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password">
-    <button type="button" onclick="login()">تسجيل الدخول</button>
-    <button type="button" class="secondary" onclick="hideLogin()">إغلاق</button>
-    <p id="loginMessage" class="message"></p>
-  </div>
+<div id="loginBox">
+<h2>دخول المدير</h2>
+<input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="username">
+<input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+<button type="button" onclick="login()">تسجيل الدخول</button>
+<button type="button" class="secondary" onclick="hideLogin()">إغلاق</button>
+<p id="loginMessage" class="message"></p>
+</div>
 
-  <div class="admin" id="adminPanel">
-    <h2>لوحة إدارة العقارات</h2>
-    <p>أهلاً بك في إدارة المكتب الذهبي</p>
+<div class="admin" id="adminPanel">
+<h2>لوحة إدارة العقارات</h2>
+<p>أهلاً بك في إدارة المكتب الذهبي</p>
 
-    <form id="propertyForm">
-      <input id="propertyId" type="hidden">
+<form id="propertyForm">
+<input id="propertyId" type="hidden">
 
-      <label for="title">اسم العقار</label>
-      <input id="title" required placeholder="مثلاً: قطعة أرض في البركة">
+<label for="title">اسم العقار</label>
+<input id="title" required placeholder="مثلاً: قطعة أرض في البركة">
 
-      <label for="propertyType">نوع العقار</label>
-      <select id="propertyType" required>
-        <option value="أراضٍ">أراضٍ</option>
-        <option value="بيوت">بيوت</option>
-        <option value="شقق">شقق</option>
-        <option value="محلات ومخازن">محلات ومخازن</option>
-        <option value="إيجار">إيجار</option>
-      </select>
+<label for="propertyType">نوع العقار</label>
+<select id="propertyType" required>
+<option value="أراضٍ">أراضٍ</option>
+<option value="بيوت">بيوت</option>
+<option value="شقق">شقق</option>
+<option value="محلات ومخازن">محلات ومخازن</option>
+<option value="إيجار">إيجار</option>
+</select>
 
-      <label for="location">الموقع</label>
-      <input id="location" placeholder="المنطقة">
+<label for="location">الموقع</label>
+<input id="location" placeholder="المنطقة">
 
-      <label for="area">المساحة بالمتر</label>
-      <input id="area" type="number" min="0" placeholder="المساحة">
+<label for="area">المساحة بالمتر</label>
+<input id="area" type="number" min="0" placeholder="المساحة">
 
-      <label for="price">السعر بالدينار</label>
-      <input id="price" type="number" min="0" placeholder="السعر">
+<label for="price">السعر بالدينار</label>
+<input id="price" type="number" min="0" placeholder="السعر">
 
-      <label for="description">تفاصيل العقار</label>
-      <textarea id="description" rows="4" placeholder="اكتب تفاصيل العقار"></textarea>
+<label for="description">تفاصيل العقار</label>
+<textarea id="description" rows="4" placeholder="اكتب تفاصيل العقار"></textarea>
 
-      <label for="photo">صورة العقار</label>
-      <input id="photo" type="file" accept="image/*">
-      <p class="small">يمكنك اختيار صورة من هاتفك. الحد الأعلى 5 ميغابايت.</p>
+<label for="photo">صورة العقار</label>
+<input id="photo" type="file" accept="image/*">
+<p class="small">يمكنك اختيار صورة من هاتفك. الحد الأعلى 5 ميغابايت.</p>
 
-      <button type="submit" id="saveButton">إضافة العقار</button>
-      <button type="button" class="secondary" onclick="resetForm()">إلغاء التعديل</button>
-    </form>
+<button type="submit" id="saveButton">إضافة العقار</button>
+<button type="button" class="secondary" onclick="resetForm()">إلغاء التعديل</button>
+</form>
 
-    <p id="saveMessage" class="message"></p>
-    <button type="button" class="danger" onclick="logout()">تسجيل الخروج</button>
-  </div>
+<p id="saveMessage" class="message"></p>
+<button type="button" class="danger" onclick="logout()">تسجيل الخروج</button>
+</div>
 
-  <h2>عقاراتنا المتاحة</h2>
-  <input class="search" id="search" placeholder="ابحث عن عقار أو منطقة..." oninput="renderProperties()">
-  <div class="cards" id="properties">
-    <p>جاري تحميل العقارات...</p>
-  </div>
+<h2>عقاراتنا المتاحة</h2>
+<input class="search" id="search" placeholder="ابحث عن عقار أو منطقة..." oninput="renderProperties()">
+<div class="cards" id="properties">
+<p>جاري تحميل العقارات...</p>
+</div>
 </div>
 
 <footer>
-  <strong>المكتب الذهبي للعقارات – يطا</strong>
-  <p>وضوح • صدق • ثقة • أمان</p>
-  <p>للاستفسار والتواصل:</p>
+<strong>المكتب الذهبي للعقارات – يطا</strong>
+<p>وضوح • صدق • ثقة • أمان</p>
+<p>للاستفسار والتواصل:</p>
 
-  <a class="contact" href="https://wa.me/972569491486">
-    الرقم الأول: +972569491486
-  </a>
+<a class="contact" href="https://wa.me/972569491486" target="_blank" rel="noopener">
+الرقم الشخصي: +972569491486
+</a>
 
-  <a class="contact" href="https://wa.me/970566111066">
-    رقم المكتب: 0566111066
-  </a>
+<a class="contact" href="https://wa.me/972566111066" target="_blank" rel="noopener">
+رقم المكتب: +972566111066
+</a>
 
-  <p>فتوح بجانب محكمة الصلح – يطا</p>
+<p>فتوح بجانب محكمة الصلح – يطا</p>
 </footer>
 
 <script>
@@ -132,360 +132,360 @@ const SUPABASE_KEY = "sb_publishable_Vvuh1p10JsNw0sY5qLLvMw_mUBUrHGj";
 const ADMIN_ID = "dfb5b368-3439-414d-bfb3-79310edb6064";
 const STORAGE_BUCKET = "property-images";
 
+const PERSONAL_WHATSAPP = "972569491486";
+const OFFICE_WHATSAPP = "972566111066";
+
 const publicDB = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-  auth: { persistSession: false, autoRefreshToken: false }
+auth: { persistSession: false, autoRefreshToken: false }
 });
 
 const adminDB = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-  auth: {
-    persistSession: true,
-    autoRefreshToken: true,
-    storageKey: "golden-admin-auth"
-  }
+auth: {
+persistSession: true,
+autoRefreshToken: true,
+storageKey: "golden-admin-auth"
+}
 });
 
 let properties = [];
 let currentUser = null;
 
 function el(id) {
-  return document.getElementById(id);
+return document.getElementById(id);
 }
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[c]));
+return String(value ?? "").replace(/[&<>"']/g, c => ({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
 }
 
 function showLogin() {
-  el("loginBox").style.display = "block";
+el("loginBox").style.display = "block";
 }
 
 function hideLogin() {
-  el("loginBox").style.display = "none";
+el("loginBox").style.display = "none";
 }
 
 async function login() {
-  const email = el("email").value.trim();
-  const password = el("password").value;
-  const message = el("loginMessage");
+const email = el("email").value.trim();
+const password = el("password").value;
+const message = el("loginMessage");
 
-  if (!email || !password) {
-    message.textContent = "أدخل البريد الإلكتروني وكلمة المرور.";
-    return;
-  }
+if (!email || !password) {
+message.textContent = "أدخل البريد الإلكتروني وكلمة المرور.";
+return;
+}
 
-  message.textContent = "جاري تسجيل الدخول...";
+message.textContent = "جاري تسجيل الدخول...";
 
-  const { data, error } = await adminDB.auth.signInWithPassword({
-    email,
-    password
-  });
+const { data, error } = await adminDB.auth.signInWithPassword({
+email,
+password
+});
 
-  if (error) {
-    message.textContent = "تعذر الدخول: " + error.message;
-    return;
-  }
+if (error) {
+message.textContent = "تعذر الدخول: " + error.message;
+return;
+}
 
-  if (data.user.id !== ADMIN_ID) {
-    await adminDB.auth.signOut();
-    message.textContent = "هذا الحساب غير مخول للإدارة.";
-    return;
-  }
+if (data.user.id !== ADMIN_ID) {
+await adminDB.auth.signOut();
+message.textContent = "هذا الحساب غير مخول للإدارة.";
+return;
+}
 
-  currentUser = data.user;
-  message.textContent = "";
-  hideLogin();
-  await updateAdmin();
+currentUser = data.user;
+message.textContent = "";
+hideLogin();
+await updateAdmin();
 }
 
 async function checkSession() {
-  const { data, error } = await adminDB.auth.getSession();
+const { data, error } = await adminDB.auth.getSession();
 
-  if (error) console.error(error);
+if (error) console.error(error);
 
-  const user = data.session?.user;
+const user = data.session?.user;
 
-  if (user && user.id === ADMIN_ID) {
-    currentUser = user;
-    await updateAdmin();
-  }
+if (user && user.id === ADMIN_ID) {
+currentUser = user;
+await updateAdmin();
+}
 }
 
 async function updateAdmin() {
-  el("adminPanel").style.display = "block";
-  await loadProperties();
+el("adminPanel").style.display = "block";
+await loadProperties();
 }
 
 async function logout() {
-  await adminDB.auth.signOut();
-  currentUser = null;
-  el("adminPanel").style.display = "none";
-  await loadProperties();
+await adminDB.auth.signOut();
+currentUser = null;
+el("adminPanel").style.display = "none";
+await loadProperties();
 }
 
 async function loadProperties() {
-  const box = el("properties");
-  box.innerHTML = "<p>جاري تحميل العقارات...</p>";
+const box = el("properties");
+box.innerHTML = "<p>جاري تحميل العقارات...</p>";
 
-  const { data, error } = await publicDB
-    .from("properties")
-    .select("*")
-    .order("created_at", { ascending: false });
+const { data, error } = await publicDB
+.from("properties")
+.select("*")
+.order("created_at", { ascending: false });
 
-  if (error) {
-    box.innerHTML = "<p>تعذر تحميل العقارات: " +
-      escapeHTML(error.message) + "</p>";
-    return;
-  }
+if (error) {
+box.innerHTML = "<p>تعذر تحميل العقارات: " +
+escapeHTML(error.message) + "</p>";
+return;
+}
 
-  properties = data || [];
-  renderProperties();
+properties = data || [];
+renderProperties();
 }
 
 function renderProperties() {
-  const box = el("properties");
-  const term = el("search").value.trim().toLowerCase();
+const box = el("properties");
+const term = el("search").value.trim().toLowerCase();
 
-  const filtered = properties.filter(p =>
-    String(p.title || "").toLowerCase().includes(term) ||
-    String(p.location || "").toLowerCase().includes(term) ||
-    String(p.category || p.property_type || "").toLowerCase().includes(term)
-  );
+const filtered = properties.filter(p =>
+String(p.title || "").toLowerCase().includes(term) ||
+String(p.location || "").toLowerCase().includes(term) ||
+String(p.category || p.property_type || "").toLowerCase().includes(term)
+);
 
-  if (!filtered.length) {
-    box.innerHTML = "<p>لا توجد عقارات مطابقة حالياً.</p>";
-    return;
-  }
+if (!filtered.length) {
+box.innerHTML = "<p>لا توجد عقارات مطابقة حالياً.</p>";
+return;
+}
 
-  box.innerHTML = filtered.map(p => {
-    const type = p.category || p.property_type || "عقار";
+box.innerHTML = filtered.map(p => {
+const type = p.category || p.property_type || "عقار";
 
-    const image = p.image_url
-      ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.title)}" loading="lazy">`
-      : `<div style="height:200px;display:grid;place-items:center;color:#c49a36">المكتب الذهبي للعقارات</div>`;
+const image = p.image_url
+? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.title)}" loading="lazy">`
+: `<div style="height:200px;display:grid;place-items:center;color:#c49a36">المكتب الذهبي للعقارات</div>`;
 
-    const shareMessage =
-      "🏡 المكتب الذهبي للعقارات - يطا\n\n" +
-      "العقار: " + (p.title || "") + "\n" +
-      "النوع: " + type + "\n" +
-      "الموقع: " + (p.location || "") + "\n" +
-      "المساحة: " + (p.area || "غير محدد") + " متر\n" +
-      "السعر: " + (p.price || "عند الاستفسار") + " دينار\n" +
-      "التفاصيل: " + (p.description || "") + "\n\n" +
-      (p.image_url ? "صورة العقار: " + p.image_url + "\n\n" : "") +
-      "للتواصل:\n" +
-      "+972569491486\n" +
-      "0566111066\n\n" +
-      "شاهد عقاراتنا:\n" +
-      "https://wsham397-cmyk.github.io/golden-real-estat/";
+const shareMessage =
+"🏡 المكتب الذهبي للعقارات - يطا\n\n" +
+"العقار: " + (p.title || "") + "\n" +
+"النوع: " + type + "\n" +
+"الموقع: " + (p.location || "") + "\n" +
+"المساحة: " + (p.area || "غير محدد") + " متر\n" +
+"السعر: " + (p.price || "عند الاستفسار") + " دينار\n" +
+"التفاصيل: " + (p.description || "") + "\n\n" +
+(p.image_url ? "صورة العقار: " + p.image_url + "\n\n" : "") +
+"للتواصل:\n" +
+"+972569491486\n" +
+"+972566111066\n\n" +
+"شاهد عقاراتنا:\n" +
+"https://wsham397-cmyk.github.io/golden-real-estat/";
 
-    const shareLink = "https://wa.me/?text=" +
-      encodeURIComponent(shareMessage);
+const shareLink = "https://wa.me/?text=" +
+encodeURIComponent(shareMessage);
 
-    return `<div class="card">
-      ${image}
-      <div class="info">
-        <h3>${escapeHTML(p.title)}</h3>
-        <p>النوع: ${escapeHTML(type)}</p>
-        <p>📍 ${escapeHTML(p.location || "")}</p>
-        <p>المساحة: ${escapeHTML(p.area || "غير محدد")} م²</p>
-        <p class="price">${
-          p.price
-            ? escapeHTML(Number(p.price).toLocaleString("en")) + " دينار"
-            : "السعر عند الاستفسار"
-        }</p>
-        <p>${escapeHTML(p.description || "")}</p>
+return `<div class="card">
+${image}
+<div class="info">
+<h3>${escapeHTML(p.title)}</h3>
+<p>النوع: ${escapeHTML(type)}</p>
+<p>📍 ${escapeHTML(p.location || "")}</p>
+<p>المساحة: ${escapeHTML(p.area || "غير محدد")} م²</p>
+<p class="price">${
+p.price
+? escapeHTML(Number(p.price).toLocaleString("en")) + " دينار"
+: "السعر عند الاستفسار"
+}</p>
+<p>${escapeHTML(p.description || "")}</p>
 
-        <a class="share"
-           href="${shareLink}"
-           target="_blank"
-           rel="noopener">
-          مشاركة العقار عبر واتساب
-        </a>
+<a class="share" href="${shareLink}" target="_blank" rel="noopener">
+مشاركة العقار عبر واتساب
+</a>
 
-        <p>
-          <a href="https://wa.me/972569491486" target="_blank" rel="noopener">
-            استفسر عبر الرقم الأول
-          </a>
-        </p>
+<p>
+<a href="https://wa.me/${PERSONAL_WHATSAPP}" target="_blank" rel="noopener">
+استفسر عبر الرقم الشخصي
+</a>
+</p>
 
-        <p>
-          <a href="https://wa.me/970566111066" target="_blank" rel="noopener">
-            استفسر عبر رقم المكتب
-          </a>
-        </p>
+<p>
+<a href="https://wa.me/${OFFICE_WHATSAPP}" target="_blank" rel="noopener">
+استفسر عبر رقم المكتب
+</a>
+</p>
 
-        ${currentUser ? `<div class="actions">
-          <button type="button" onclick="editProperty('${escapeHTML(p.id)}')">تعديل</button>
-          <button type="button" class="danger" onclick="deleteProperty('${escapeHTML(p.id)}')">حذف</button>
-        </div>` : ""}
-      </div>
-    </div>`;
-  }).join("");
+${currentUser ? `<div class="actions">
+<button type="button" onclick="editProperty('${escapeHTML(p.id)}')">تعديل</button>
+<button type="button" class="danger" onclick="deleteProperty('${escapeHTML(p.id)}')">حذف</button>
+</div>` : ""}
+</div>
+</div>`;
+}).join("");
 }
 
 async function uploadPhoto(file) {
-  if (!file.type.startsWith("image/")) {
-    throw new Error("الملف المختار ليس صورة.");
-  }
+if (!file.type.startsWith("image/")) {
+throw new Error("الملف المختار ليس صورة.");
+}
 
-  if (file.size > 5 * 1024 * 1024) {
-    throw new Error("حجم الصورة يجب ألا يتجاوز 5 ميغابايت.");
-  }
+if (file.size > 5 * 1024 * 1024) {
+throw new Error("حجم الصورة يجب ألا يتجاوز 5 ميغابايت.");
+}
 
-  const extension = (file.name.split(".").pop() || "jpg")
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, "");
+const extension = (file.name.split(".").pop() || "jpg")
+.toLowerCase()
+.replace(/[^a-z0-9]/g, "");
 
-  const path = (crypto.randomUUID
-    ? crypto.randomUUID()
-    : Date.now() + "-" + Math.random().toString(16).slice(2)) +
-    "." + extension;
+const path = (crypto.randomUUID
+? crypto.randomUUID()
+: Date.now() + "-" + Math.random().toString(16).slice(2)) +
+"." + extension;
 
-  const { error } = await adminDB.storage
-    .from(STORAGE_BUCKET)
-    .upload(path, file, {
-      upsert: false,
-      contentType: file.type
-    });
+const { error } = await adminDB.storage
+.from(STORAGE_BUCKET)
+.upload(path, file, {
+upsert: false,
+contentType: file.type
+});
 
-  if (error) throw error;
+if (error) throw error;
 
-  const { data } = adminDB.storage
-    .from(STORAGE_BUCKET)
-    .getPublicUrl(path);
+const { data } = adminDB.storage
+.from(STORAGE_BUCKET)
+.getPublicUrl(path);
 
-  return data.publicUrl;
+return data.publicUrl;
 }
 
 el("propertyForm").addEventListener("submit", async event => {
-  event.preventDefault();
+event.preventDefault();
 
-  if (!currentUser || currentUser.id !== ADMIN_ID) {
-    alert("يجب تسجيل الدخول كمدير أولاً.");
-    return;
-  }
+if (!currentUser || currentUser.id !== ADMIN_ID) {
+alert("يجب تسجيل الدخول كمدير أولاً.");
+return;
+}
 
-  const button = el("saveButton");
-  const message = el("saveMessage");
+const button = el("saveButton");
+const message = el("saveMessage");
 
-  button.disabled = true;
-  button.textContent = "جاري الحفظ...";
-  message.textContent = "";
+button.disabled = true;
+button.textContent = "جاري الحفظ...";
+message.textContent = "";
 
-  let uploadedImageUrl = null;
+let uploadedImageUrl = null;
 
-  try {
-    const id = el("propertyId").value;
-    const photo = el("photo").files[0];
-    const selectedType = el("propertyType").value;
+try {
+const id = el("propertyId").value;
+const photo = el("photo").files[0];
+const selectedType = el("propertyType").value;
 
-    if (photo) {
-      uploadedImageUrl = await uploadPhoto(photo);
-    }
+if (photo) {
+uploadedImageUrl = await uploadPhoto(photo);
+}
 
-    const record = {
-      title: el("title").value.trim(),
-      category: selectedType,
-      property_type: selectedType,
-      location: el("location").value.trim(),
-      area: Number(el("area").value) || null,
-      price: Number(el("price").value) || null,
-      description: el("description").value.trim()
-    };
+const record = {
+title: el("title").value.trim(),
+category: selectedType,
+property_type: selectedType,
+location: el("location").value.trim(),
+area: Number(el("area").value) || null,
+price: Number(el("price").value) || null,
+description: el("description").value.trim()
+};
 
-    if (!id) {
-      record.owner_id = currentUser.id;
-    }
+if (!id) {
+record.owner_id = currentUser.id;
+}
 
-    if (uploadedImageUrl) {
-      record.image_url = uploadedImageUrl;
-    }
+if (uploadedImageUrl) {
+record.image_url = uploadedImageUrl;
+}
 
-    let result;
+let result;
 
-    if (id) {
-      result = await adminDB
-        .from("properties")
-        .update(record)
-        .eq("id", id);
-    } else {
-      result = await adminDB
-        .from("properties")
-        .insert(record);
-    }
+if (id) {
+result = await adminDB
+.from("properties")
+.update(record)
+.eq("id", id);
+} else {
+result = await adminDB
+.from("properties")
+.insert(record);
+}
 
-    if (result.error) throw result.error;
+if (result.error) throw result.error;
 
-    alert(id ? "تم تعديل العقار بنجاح." : "تمت إضافة العقار بنجاح.");
+alert(id ? "تم تعديل العقار بنجاح." : "تمت إضافة العقار بنجاح.");
 
-    resetForm();
-    await loadProperties();
+resetForm();
+await loadProperties();
 
-  } catch (error) {
-    console.error("Property save error:", error);
-    message.textContent = "حدث خطأ: " + (error.message || String(error));
-    alert("حدث خطأ: " + (error.message || String(error)));
+} catch (error) {
+console.error("Property save error:", error);
+message.textContent = "حدث خطأ: " + (error.message || String(error));
+alert("حدث خطأ: " + (error.message || String(error)));
 
-  } finally {
-    button.disabled = false;
-    button.textContent = "إضافة العقار";
-  }
+} finally {
+button.disabled = false;
+button.textContent = "إضافة العقار";
+}
 });
 
 function editProperty(id) {
-  const p = properties.find(item => String(item.id) === String(id));
+const p = properties.find(item => String(item.id) === String(id));
 
-  if (!p) return;
+if (!p) return;
 
-  el("propertyId").value = p.id;
-  el("title").value = p.title || "";
+el("propertyId").value = p.id;
+el("title").value = p.title || "";
 
-  const savedType = p.category || p.property_type || "أراضٍ";
-  el("propertyType").value = savedType;
+const savedType = p.category || p.property_type || "أراضٍ";
+el("propertyType").value = savedType;
 
-  el("location").value = p.location || "";
-  el("area").value = p.area ?? "";
-  el("price").value = p.price ?? "";
-  el("description").value = p.description || "";
+el("location").value = p.location || "";
+el("area").value = p.area ?? "";
+el("price").value = p.price ?? "";
+el("description").value = p.description || "";
 
-  el("saveButton").textContent = "حفظ التعديلات";
+el("saveButton").textContent = "حفظ التعديلات";
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+window.scrollTo({
+top: 0,
+behavior: "smooth"
+});
 }
 
 async function deleteProperty(id) {
-  if (!currentUser || currentUser.id !== ADMIN_ID) return;
+if (!currentUser || currentUser.id !== ADMIN_ID) return;
 
-  if (!confirm("هل تريد حذف هذا العقار؟")) return;
+if (!confirm("هل تريد حذف هذا العقار؟")) return;
 
-  const { error } = await adminDB
-    .from("properties")
-    .delete()
-    .eq("id", id);
+const { error } = await adminDB
+.from("properties")
+.delete()
+.eq("id", id);
 
-  if (error) {
-    alert("تعذر الحذف: " + error.message);
-    return;
-  }
+if (error) {
+alert("تعذر الحذف: " + error.message);
+return;
+}
 
-  alert("تم حذف العقار.");
-  await loadProperties();
+alert("تم حذف العقار.");
+await loadProperties();
 }
 
 function resetForm() {
-  el("propertyForm").reset();
-  el("propertyId").value = "";
-  el("saveButton").textContent = "إضافة العقار";
-  el("saveMessage").textContent = "";
+el("propertyForm").reset();
+el("propertyId").value = "";
+el("saveButton").textContent = "إضافة العقار";
+el("saveMessage").textContent = "";
 }
 
 checkSession();
