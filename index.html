@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
 header{background:#171717;padding:25px 15px;text-align:center;border-bottom:2px solid #c49a36}
-.logo{font-size:29px;color:#d8b45b;font-weight:bold}
+.logo{font-size:28px;color:#d8b45b;font-weight:bold}
 header p{color:#ddd}
 .container{max-width:1100px;margin:auto;padding:18px}
 h2,h3{color:#d8b45b}
@@ -19,7 +19,8 @@ button:disabled{opacity:.5}
 input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #555;border-radius:7px;background:#222;color:white}
 label{color:#e4c777}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.card{background:#202020;border:1px solid #514326;border-radius:12px;overflow:hidden}
+.card,.panel{background:#202020;border:1px solid #514326;border-radius:12px;overflow:hidden;padding:16px;margin:14px 0}
+.card{padding:0}
 .card img{width:100%;height:200px;object-fit:cover;background:#333}
 .info{padding:15px}
 .price{color:#e6bd60;font-size:21px;font-weight:bold}
@@ -36,20 +37,14 @@ a{color:#e6bd60;text-decoration:none}
 .message{white-space:pre-wrap;overflow-wrap:anywhere;color:#ffd778}
 .contact{display:block;margin:12px auto;padding:12px;border:1px solid #c49a36;border-radius:8px;max-width:300px}
 .share{display:inline-block;margin-top:12px;background:#247b43;color:white;padding:11px 15px;border-radius:7px;font-weight:bold}
-.section{background:#1d1d1d;border:1px solid #514326;padding:18px;border-radius:12px;margin:22px 0}
-.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.service{background:#242424;padding:17px;border:1px solid #665329;border-radius:10px}
-.service button{width:100%}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.stat{background:#292929;border:1px solid #705b2c;border-radius:10px;padding:15px;text-align:center}
-.stat strong{display:block;color:#e6bd60;font-size:26px;margin-top:8px}
-.table-wrap{overflow-x:auto;margin:15px 0}
-table{width:100%;border-collapse:collapse;min-width:570px}
-td,th{padding:10px;border-bottom:1px solid #555;text-align:right;font-size:13px}
-th{color:#e6bd60}
-.detail{display:none;background:#171717;padding:12px;margin-top:12px;border-radius:8px}
-.booking{display:none;background:#171717;padding:13px;border-radius:9px;margin-top:12px}
-footer p{line-height:1.8}
+.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.service{background:#202020;border:1px solid #725b2c;border-radius:12px;padding:18px}
+.service p{color:#ccc;line-height:1.7}
+.section-title{border-right:4px solid #c49a36;padding-right:10px;margin-top:35px}
+.stat{background:#29251c;border:1px solid #80652e;padding:14px;border-radius:9px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#e6bd60;margin-top:8px}
+.record{background:#292929;padding:12px;border-radius:8px;margin:10px 0;line-height:1.8}
+hr{border-color:#514326}
 </style>
 </head>
 <body>
@@ -73,200 +68,152 @@ footer p{line-height:1.8}
 <p id="loginMessage" class="message"></p>
 </div>
 
-<!-- لوحة الإدارة -->
 <div class="admin" id="adminPanel">
 <h2>لوحة إدارة المكتب الذهبي</h2>
 <p>أهلاً بك في إدارة المكتب</p>
 
-<div class="stats">
-<div class="stat">العقارات<strong id="statProperties">0</strong></div>
-<div class="stat">الزبائن<strong id="statCustomers">0</strong></div>
-<div class="stat">المواعيد<strong id="statAppointments">0</strong></div>
-<div class="stat">طلبات الخدمات<strong id="statServices">0</strong></div>
-<div class="stat">المشاهدات<strong id="statViews">0</strong></div>
+<div class="service-grid">
+<div class="stat">العقارات المعروضة<strong id="statProperties">0</strong></div>
+<div class="stat">طلبات المعاينة<strong id="statAppointments">0</strong></div>
+<div class="stat">طلبات الخدمات<strong id="statRequests">0</strong></div>
+<div class="stat">مشاهدات العقارات<strong id="statViews">0</strong></div>
 </div>
 
-<hr>
-<h2>إضافة أو تعديل عقار</h2>
+<h3 class="section-title">إضافة أو تعديل عقار</h3>
 <form id="propertyForm">
 <input id="propertyId" type="hidden">
-
 <label>اسم العقار</label>
 <input id="title" required placeholder="مثلاً: قطعة أرض في البركة">
-
 <label>نوع العقار</label>
 <select id="propertyType">
-<option value="أراضٍ">أراضٍ</option>
-<option value="بيوت">بيوت</option>
-<option value="شقق">شقق</option>
-<option value="محلات ومخازن">محلات ومخازن</option>
-<option value="إيجار">إيجار</option>
+<option>أراضٍ</option><option>بيوت</option><option>شقق</option>
+<option>محلات ومخازن</option><option>إيجار</option>
 </select>
-
 <label>الموقع</label>
 <input id="location" placeholder="المنطقة">
-
 <label>المساحة بالمتر</label>
 <input id="area" type="number" min="0">
-
 <label>السعر بالدينار</label>
 <input id="price" type="number" min="0">
-
 <label>تفاصيل العقار</label>
-<textarea id="description" rows="4"></textarea>
-
+<textarea id="description" rows="3"></textarea>
 <label>صورة العقار</label>
 <input id="photo" type="file" accept="image/*">
-<p class="small">الحد الأعلى للصورة 5 ميغابايت. اترك الصورة فارغة عند التعديل للاحتفاظ بالصورة الحالية.</p>
-
 <button type="submit" id="saveButton">إضافة العقار</button>
-<button type="button" class="secondary" onclick="resetForm()">إلغاء التعديل</button>
+<button type="button" class="secondary" onclick="resetForm()">إلغاء</button>
 </form>
 <p id="saveMessage" class="message"></p>
 
 <hr>
-<h2>ملفات الزبائن</h2>
-<button type="button" onclick="loadAdminData()">تحديث البيانات</button>
-<div class="table-wrap">
-<table>
-<thead><tr><th>الاسم</th><th>الهاتف</th><th>الاهتمام</th><th>المنطقة</th><th>الميزانية</th><th>التاريخ</th></tr></thead>
-<tbody id="customersTable"></tbody>
-</table>
-</div>
+<h3>طلبات معاينة العقارات</h3>
+<div id="adminAppointments">جاري التحميل...</div>
 
 <hr>
-<h2>طلبات حجز المواعيد</h2>
-<div class="table-wrap">
-<table>
-<thead><tr><th>الزبون</th><th>الهاتف</th><th>العقار</th><th>الموعد</th><th>الحالة</th><th>الإجراء</th></tr></thead>
-<tbody id="appointmentsTable"></tbody>
-</table>
-</div>
+<h3>طلبات الزبائن والتخمين والبيع والإيجار</h3>
+<div id="adminRequests">جاري التحميل...</div>
 
 <hr>
-<h2>طلبات التخمين وعرض العقارات</h2>
-<div class="table-wrap">
-<table>
-<thead><tr><th>النوع</th><th>الاسم</th><th>الهاتف</th><th>الموقع</th><th>التفاصيل</th><th>الحالة</th><th>الإجراء</th></tr></thead>
-<tbody id="servicesTable"></tbody>
-</table>
-</div>
-
-<hr>
-<h2>مشاهدات العقارات</h2>
-<div class="table-wrap">
-<table>
-<thead><tr><th>العقار</th><th>عدد المشاهدات</th></tr></thead>
-<tbody id="viewsTable"></tbody>
-</table>
-</div>
+<h3>ملفات الزبائن المهتمين</h3>
+<div id="adminCustomers">جاري التحميل...</div>
 
 <button type="button" class="danger" onclick="logout()">تسجيل الخروج</button>
 </div>
 
-<!-- الخدمات -->
-<div class="section">
-<h2>خدمات المكتب الذهبي</h2>
+<h2 class="section-title">عقاراتنا المتاحة</h2>
+<input class="search" id="search" placeholder="ابحث عن عقار أو منطقة..." oninput="renderProperties()">
+<div class="cards" id="properties"><p>جاري تحميل العقارات...</p></div>
+
+<h2 class="section-title">خدماتنا الإلكترونية</h2>
 <div class="service-grid">
+
 <div class="service">
-<h3>عرض عقارك للبيع أو الإيجار</h3>
-<p>أرسل بيانات عقارك وسيتواصل معك المكتب.</p>
-<button onclick="scrollToForm('serviceForm','عرض عقار')">أرسل عقارك</button>
+<h3>حجز موعد معاينة</h3>
+<p>احجز موعداً لمشاهدة العقار على أرض الواقع.</p>
+<form id="appointmentForm">
+<label>اختر العقار</label>
+<select id="appointmentProperty" required></select>
+<label>الاسم</label>
+<input id="appointmentName" required placeholder="الاسم الكامل">
+<label>رقم الهاتف</label>
+<input id="appointmentPhone" required type="tel" placeholder="رقم الهاتف">
+<label>تاريخ المعاينة</label>
+<input id="appointmentDate" required type="date">
+<label>الوقت المناسب</label>
+<input id="appointmentTime" required type="time">
+<label>ملاحظات</label>
+<textarea id="appointmentNotes" rows="2"></textarea>
+<button type="submit">إرسال طلب المعاينة</button>
+<p id="appointmentMessage" class="message"></p>
+</form>
 </div>
+
 <div class="service">
 <h3>طلب تخمين عقار</h3>
-<p>اطلب تخميناً لعقارك من خلال المكتب.</p>
-<button onclick="scrollToForm('serviceForm','طلب تخمين')">طلب تخمين</button>
-</div>
-<div class="service">
-<h3>تسجيل بياناتك كزبون</h3>
-<p>أخبرنا عن العقار الذي تبحث عنه.</p>
-<button onclick="scrollToForm('customerForm')">تسجيل بياناتي</button>
-</div>
-</div>
-</div>
-
-<!-- نموذج الزبائن -->
-<div class="section" id="customerSection">
-<h2>سجل بياناتك واحتياجاتك</h2>
-<form id="customerForm">
-<label>الاسم الكامل</label>
-<input id="customerName" required placeholder="اسمك">
-
-<label>رقم الهاتف</label>
-<input id="customerPhone" required type="tel" placeholder="رقم التواصل">
-
-<label>نوع العقار المطلوب</label>
-<select id="customerInterest">
-<option>أرض</option>
-<option>بيت</option>
-<option>شقة</option>
-<option>محل تجاري</option>
-<option>مكتب أو عيادة</option>
-<option>إيجار</option>
-<option>أخرى</option>
-</select>
-
-<label>المنطقة المطلوبة</label>
-<input id="customerLocation" placeholder="المنطقة">
-
-<label>الميزانية بالدينار</label>
-<input id="customerBudget" type="number" min="0">
-
-<label>ملاحظات إضافية</label>
-<textarea id="customerNotes"></textarea>
-
-<button type="submit" id="customerButton">إرسال بياناتي</button>
-<p id="customerMessage" class="message"></p>
-</form>
-</div>
-
-<!-- نموذج الخدمات -->
-<div class="section" id="serviceSection">
-<h2>طلب خدمة عقارية</h2>
-<form id="serviceForm">
-<label>نوع الطلب</label>
-<select id="requestType">
-<option value="عرض عقار">عرض عقار للبيع أو الإيجار</option>
-<option value="طلب تخمين">طلب تخمين عقار</option>
-</select>
-
+<p>أرسل بيانات عقارك ليتواصل معك المكتب بخصوص التخمين.</p>
+<form id="valuationForm">
+<input type="hidden" value="طلب تخمين عقار" class="requestType">
 <label>الاسم</label>
-<input id="serviceName" required>
-
+<input name="name" required placeholder="الاسم الكامل">
 <label>رقم الهاتف</label>
-<input id="servicePhone" type="tel" required>
-
-<label>المنطقة</label>
-<input id="serviceLocation">
-
-<label>التفاصيل</label>
-<textarea id="serviceDetails" rows="4" placeholder="المساحة، نوع العقار، التفاصيل..."></textarea>
-
-<label>السعر أو الميزانية بالدينار (اختياري)</label>
-<input id="serviceBudget" type="number" min="0">
-
-<button type="submit" id="serviceButton">إرسال الطلب</button>
-<p id="serviceMessage" class="message"></p>
+<input name="phone" required type="tel" placeholder="رقم الهاتف">
+<label>موقع العقار</label>
+<input name="location" required placeholder="المنطقة">
+<label>تفاصيل العقار</label>
+<textarea name="details" required rows="3" placeholder="المساحة، نوع العقار، التفاصيل..."></textarea>
+<button type="submit">إرسال طلب التخمين</button>
+<p class="message"></p>
 </form>
 </div>
 
-<!-- العقارات -->
-<h2>عقاراتنا المتاحة</h2>
-<input class="search" id="search" placeholder="ابحث عن عقار أو منطقة..." oninput="renderProperties()">
-<div class="cards" id="properties">
-<p>جاري تحميل العقارات...</p>
+<div class="service">
+<h3>اعرض عقارك للبيع أو الإيجار</h3>
+<p>هل تملك عقاراً؟ أرسل بياناته للمكتب لنتواصل معك.</p>
+<form id="ownerForm">
+<label>نوع الطلب</label>
+<select name="type"><option>عرض عقار للبيع</option><option>عرض عقار للإيجار</option></select>
+<label>الاسم</label>
+<input name="name" required placeholder="اسم المالك">
+<label>رقم الهاتف</label>
+<input name="phone" required type="tel" placeholder="رقم الهاتف">
+<label>موقع العقار</label>
+<input name="location" required placeholder="المنطقة">
+<label>التفاصيل والسعر المطلوب</label>
+<textarea name="details" required rows="3"></textarea>
+<button type="submit">إرسال عرض العقار</button>
+<p class="message"></p>
+</form>
 </div>
 
+<div class="service">
+<h3>تسجيل اهتمامك العقاري</h3>
+<p>سجل بياناتك واحتياجاتك العقارية ليتواصل معك المكتب عند توفر ما يناسبك.</p>
+<form id="customerForm">
+<label>الاسم</label>
+<input name="name" required placeholder="الاسم الكامل">
+<label>رقم الهاتف</label>
+<input name="phone" required type="tel" placeholder="رقم الهاتف">
+<label>ما الذي تبحث عنه؟</label>
+<select name="interest"><option>شراء أرض</option><option>شراء بيت</option><option>شراء شقة</option><option>استئجار عقار</option><option>بيع عقار</option><option>أخرى</option></select>
+<label>المنطقة المطلوبة</label>
+<input name="location" placeholder="المنطقة">
+<label>الميزانية بالدينار</label>
+<input name="budget" type="number" min="0">
+<label>ملاحظات</label>
+<textarea name="notes" rows="2"></textarea>
+<button type="submit">تسجيل بياناتي</button>
+<p class="message"></p>
+</form>
+</div>
+
+</div>
 </div>
 
 <footer>
 <strong>المكتب الذهبي للعقارات – يطا</strong>
 <p>وضوح • صدق • ثقة • أمان</p>
 <p>للاستفسار والتواصل:</p>
-<a class="contact" href="https://wa.me/972569491486" target="_blank">
-الرقم الشخصي: +972569491486
-</a>
+<a class="contact" href="https://wa.me/972569491486" target="_blank">الرقم الشخصي: +972569491486</a>
+<a class="contact" href="https://wa.me/972566111066" target="_blank">رقم المكتب: 0566111066</a>
 <p>فتوح بجانب محكمة الصلح – يطا</p>
 </footer>
 
@@ -278,84 +225,45 @@ const SUPABASE_KEY="sb_publishable_Vvuh1p10JsNw0sY5qLLvMw_mUBUrHGj";
 const ADMIN_ID="dfb5b368-3439-414d-bfb3-79310edb6064";
 const STORAGE_BUCKET="property-images";
 const PERSONAL_WHATSAPP="972569491486";
+const OFFICE_WHATSAPP="972566111066";
+
+const publicDB=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+auth:{persistSession:false,autoRefreshToken:false}
+});
+const adminDB=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+auth:{persistSession:true,autoRefreshToken:true,storageKey:"golden-admin-auth"}
+});
 
 let properties=[];
 let currentUser=null;
-let viewCounts={};
-
-const publicDB=window.supabase.createClient(
-SUPABASE_URL,SUPABASE_KEY,
-{auth:{persistSession:false,autoRefreshToken:false}}
-);
-
-const adminDB=window.supabase.createClient(
-SUPABASE_URL,SUPABASE_KEY,
-{auth:{persistSession:true,autoRefreshToken:true,storageKey:"golden-admin-auth"}}
-);
 
 function el(id){return document.getElementById(id)}
-
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-}
-
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function showLogin(){el("loginBox").style.display="block"}
 function hideLogin(){el("loginBox").style.display="none"}
-
-function scrollToForm(id,type){
-if(type)el("requestType").value=type;
-el(id).scrollIntoView({behavior:"smooth"});
-}
 
 async function login(){
 const email=el("email").value.trim();
 const password=el("password").value;
-const message=el("loginMessage");
-
-if(!email||!password){
-message.textContent="أدخل البريد الإلكتروني وكلمة المرور.";
-return;
-}
-
-message.textContent="جاري تسجيل الدخول...";
-
-try{
+el("loginMessage").textContent="جاري تسجيل الدخول...";
 const {data,error}=await adminDB.auth.signInWithPassword({email,password});
-if(error)throw error;
-
+if(error){el("loginMessage").textContent="تعذر الدخول: "+error.message;return}
 if(data.user.id!==ADMIN_ID){
 await adminDB.auth.signOut();
-message.textContent="هذا الحساب غير مخول للإدارة.";
+el("loginMessage").textContent="هذا الحساب غير مخول للإدارة.";
 return;
 }
-
 currentUser=data.user;
 hideLogin();
-message.textContent="";
 await updateAdmin();
-}catch(error){
-message.textContent="تعذر الدخول: "+error.message;
-}
 }
 
 async function checkSession(){
-try{
-const {data,error}=await adminDB.auth.getSession();
-if(error)throw error;
+const {data}=await adminDB.auth.getSession();
 if(data.session?.user?.id===ADMIN_ID){
 currentUser=data.session.user;
 await updateAdmin();
 }
-}catch(error){console.error(error)}
-}
-
-async function logout(){
-await adminDB.auth.signOut();
-currentUser=null;
-el("adminPanel").style.display="none";
-renderProperties();
 }
 
 async function updateAdmin(){
@@ -364,413 +272,94 @@ await loadProperties();
 await loadAdminData();
 }
 
+async function logout(){
+await adminDB.auth.signOut();
+currentUser=null;
+el("adminPanel").style.display="none";
+await loadProperties();
+}
+
 async function loadProperties(){
 const box=el("properties");
 box.innerHTML="<p>جاري تحميل العقارات...</p>";
-
-try{
-const {data,error}=await publicDB.from("properties").select("*");
-if(error)throw error;
-
+const {data,error}=await publicDB.from("properties").select("*").order("created_at",{ascending:false});
+if(error){box.innerHTML="<p>تعذر تحميل العقارات: "+safe(error.message)+"</p>";return}
 properties=data||[];
-properties.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
 renderProperties();
-el("statProperties").textContent=properties.length;
-}catch(error){
-box.innerHTML="<p class='message'>تعذر التحميل: "+escapeHTML(error.message)+"</p>";
+fillAppointmentProperties();
+if(currentUser)el("statProperties").textContent=properties.length;
 }
+
+function fillAppointmentProperties(){
+const s=el("appointmentProperty");
+s.innerHTML='<option value="">اختر العقار</option>'+properties.map(p=>`<option value="${safe(p.id)}">${safe(p.title)}</option>`).join("");
 }
 
 function renderProperties(){
 const box=el("properties");
 const term=el("search").value.trim().toLowerCase();
-
 const filtered=properties.filter(p=>
-[p.title,p.location,p.category,p.property_type]
-.some(v=>String(v||"").toLowerCase().includes(term))
+[p.title,p.location,p.category,p.property_type].some(x=>String(x||"").toLowerCase().includes(term))
 );
-
-if(!filtered.length){
-box.innerHTML="<p>لا توجد عقارات مطابقة حالياً.</p>";
-return;
-}
-
+if(!filtered.length){box.innerHTML="<p>لا توجد عقارات مطابقة حالياً.</p>";return}
 box.innerHTML=filtered.map(p=>{
-const id=String(p.id);
 const type=p.category||p.property_type||"عقار";
-const image=p.image_url
-?`<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.title)}" loading="lazy">`
-:`<div style="height:200px;display:grid;place-items:center;color:#c49a36">المكتب الذهبي للعقارات</div>`;
-
-const shareMessage=
-"🏡 المكتب الذهبي للعقارات - يطا\n"+
-"العقار: "+(p.title||"")+"\n"+
-"النوع: "+type+"\n"+
-"الموقع: "+(p.location||"")+"\n"+
-"المساحة: "+(p.area||"غير محدد")+" متر\n"+
-"السعر: "+(p.price||"عند الاستفسار")+" دينار\n"+
-"التفاصيل: "+(p.description||"")+"\n"+
-"للتواصل: +972569491486\n"+
-"https://wsham397-cmyk.github.io/golden-real-estat/";
-
-const shareLink="https://wa.me/?text="+encodeURIComponent(shareMessage);
-
-return `<div class="card">
-${image}
-<div class="info">
-<h3>${escapeHTML(p.title)}</h3>
-<p>النوع: ${escapeHTML(type)}</p>
-<p>📍 ${escapeHTML(p.location||"")}</p>
-<p>المساحة: ${escapeHTML(p.area||"غير محدد")} م²</p>
-<p class="price">${p.price?escapeHTML(Number(p.price).toLocaleString("en"))+" دينار":"السعر عند الاستفسار"}</p>
-
-<button type="button" onclick="viewProperty('${escapeHTML(id)}')">عرض تفاصيل العقار</button>
-
-<div class="detail" id="detail-${escapeHTML(id)}">
-<p>${escapeHTML(p.description||"لا توجد تفاصيل إضافية.")}</p>
-<p>عدد المشاهدات: <span id="view-count-${escapeHTML(id)}">...</span></p>
-</div>
-
-<p>
-<a class="share" href="${shareLink}" target="_blank" rel="noopener">مشاركة العقار عبر واتساب</a>
-</p>
-
-<button type="button" onclick="openAppointment('${escapeHTML(id)}')">حجز موعد لمعاينة العقار</button>
-
-<div class="booking" id="booking-${escapeHTML(id)}">
-<h3>حجز معاينة العقار</h3>
-<form onsubmit="submitAppointment(event,'${escapeHTML(id)}')">
-<input name="name" required placeholder="اسمك الكامل">
-<input name="phone" required type="tel" placeholder="رقم الهاتف">
-<label>تاريخ المعاينة</label>
-<input name="date" required type="date" min="${new Date().toISOString().slice(0,10)}">
-<label>الساعة المناسبة</label>
-<select name="time" required>
-<option value="">اختر الساعة</option>
-<option>09:00 صباحاً</option>
-<option>10:00 صباحاً</option>
-<option>11:00 صباحاً</option>
-<option>12:00 ظهراً</option>
-<option>01:00 مساءً</option>
-<option>02:00 مساءً</option>
-<option>03:00 مساءً</option>
-<option>04:00 مساءً</option>
-<option>05:00 مساءً</option>
-</select>
-<textarea name="notes" placeholder="ملاحظات إضافية"></textarea>
-<button type="submit">إرسال طلب الحجز</button>
-<p class="message"></p>
-</form>
-</div>
-
-<p><a href="https://wa.me/${PERSONAL_WHATSAPP}" target="_blank">استفسر عبر الرقم الشخصي</a></p>
-
-${currentUser?`<div class="actions">
-<button type="button" onclick="editProperty('${escapeHTML(id)}')">تعديل</button>
-<button type="button" class="danger" onclick="deleteProperty('${escapeHTML(id)}')">حذف</button>
-</div>`:""}
+const image=p.image_url?`<img src="${safe(p.image_url)}" alt="${safe(p.title)}">`:`<div style="height:200px;display:grid;place-items:center;color:#c49a36">المكتب الذهبي للعقارات</div>`;
+const share=`🏡 المكتب الذهبي للعقارات - يطا\nالعقار: ${p.title||""}\nالنوع: ${type}\nالموقع: ${p.location||""}\nالمساحة: ${p.area||"غير محدد"} متر\nالسعر: ${p.price||"عند الاستفسار"} دينار\nالتفاصيل: ${p.description||""}\nللتواصل: +972569491486\nhttps://wsham397-cmyk.github.io/golden-real-estat/`;
+return `<div class="card">${image}<div class="info">
+<h3>${safe(p.title)}</h3>
+<p>النوع: ${safe(type)}</p><p>الموقع: ${safe(p.location||"")}</p>
+<p>المساحة: ${safe(p.area||"غير محدد")} م²</p>
+<p class="price">${p.price?safe(Number(p.price).toLocaleString("en"))+" دينار":"السعر عند الاستفسار"}</p>
+<p>${safe(p.description||"")}</p>
+<a class="share" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank">مشاركة العقار عبر واتساب</a>
+<p><a href="https://wa.me/${PERSONAL_WHATSAPP}" target="_blank">استفسر عبر واتساب</a></p>
+${currentUser?`<div class="actions"><button onclick="editProperty('${safe(p.id)}')">تعديل</button><button class="danger" onclick="deleteProperty('${safe(p.id)}')">حذف</button></div>`:""}
 </div></div>`;
 }).join("");
 }
 
-async function viewProperty(id){
-const box=el("detail-"+id);
-if(!box)return;
-
-const opening=box.style.display!=="block";
-box.style.display=opening?"block":"none";
-
-if(!opening)return;
-
-const key="golden_view_"+id;
-
-if(!sessionStorage.getItem(key)){
-try{
-const {error}=await publicDB.from("property_views").insert({property_id:id});
-if(!error)sessionStorage.setItem(key,"1");
-}catch(error){
-console.error("View tracking:",error);
-}
-}
-
-const {count,error}=await publicDB
-.from("property_views")
-.select("*",{count:"exact",head:true})
-.eq("property_id",id);
-
-const countElement=el("view-count-"+id);
-if(countElement)countElement.textContent=error?"غير متاح":count;
-}
-
-function openAppointment(id){
-const box=el("booking-"+id);
-if(box)box.style.display=box.style.display==="block"?"none":"block";
-}
-
-async function submitAppointment(event,id){
-event.preventDefault();
-const form=event.target;
-const button=form.querySelector("button[type=submit]");
-const message=form.querySelector(".message");
-const fd=new FormData(form);
-const property=properties.find(p=>String(p.id)===String(id));
-
-button.disabled=true;
-message.textContent="جاري إرسال طلبك...";
-
-try{
-const record={
-property_id:id,
-property_title:property?.title||"عقار",
-customer_name:String(fd.get("name")).trim(),
-phone:String(fd.get("phone")).trim(),
-appointment_date:fd.get("date"),
-appointment_time:fd.get("time"),
-notes:String(fd.get("notes")||"").trim()
-};
-
-const {error}=await publicDB.from("appointments").insert(record);
-if(error)throw error;
-
-message.textContent="تم إرسال طلب الحجز بنجاح. سيتواصل معك المكتب لتأكيد الموعد.";
-form.reset();
-}catch(error){
-message.textContent="تعذر إرسال الطلب: "+error.message;
-}finally{
-button.disabled=false;
-}
-}
-
-// تسجيل الزبائن
-el("customerForm").addEventListener("submit",async event=>{
-event.preventDefault();
-
-const button=el("customerButton");
-const message=el("customerMessage");
-button.disabled=true;
-message.textContent="جاري إرسال البيانات...";
-
-try{
-const record={
-name:el("customerName").value.trim(),
-phone:el("customerPhone").value.trim(),
-interest:el("customerInterest").value,
-location:el("customerLocation").value.trim(),
-budget:Number(el("customerBudget").value)||null,
-notes:el("customerNotes").value.trim()
-};
-
-const {error}=await publicDB.from("customers").insert(record);
-if(error)throw error;
-
-message.textContent="شكراً لك، تم تسجيل بياناتك بنجاح.";
-el("customerForm").reset();
-}catch(error){
-message.textContent="تعذر إرسال البيانات: "+error.message;
-}finally{
-button.disabled=false;
-}
-});
-
-// طلبات التخمين وعرض العقارات
-el("serviceForm").addEventListener("submit",async event=>{
-event.preventDefault();
-
-const button=el("serviceButton");
-const message=el("serviceMessage");
-button.disabled=true;
-message.textContent="جاري إرسال الطلب...";
-
-try{
-const record={
-request_type:el("requestType").value,
-customer_name:el("serviceName").value.trim(),
-phone:el("servicePhone").value.trim(),
-location:el("serviceLocation").value.trim(),
-details:el("serviceDetails").value.trim(),
-budget:Number(el("serviceBudget").value)||null
-};
-
-const {error}=await publicDB.from("service_requests").insert(record);
-if(error)throw error;
-
-message.textContent="تم استلام طلبك بنجاح، سيتواصل معك المكتب.";
-el("serviceForm").reset();
-}catch(error){
-message.textContent="تعذر إرسال الطلب: "+error.message;
-}finally{
-button.disabled=false;
-}
-});
-
-// تحميل بيانات الإدارة
-async function loadAdminData(){
-if(!currentUser||currentUser.id!==ADMIN_ID)return;
-
-try{
-const [customers,appointments,services,views]=await Promise.all([
-adminDB.from("customers").select("*").order("created_at",{ascending:false}),
-adminDB.from("appointments").select("*").order("created_at",{ascending:false}),
-adminDB.from("service_requests").select("*").order("created_at",{ascending:false}),
-adminDB.from("property_views").select("property_id")
-]);
-
-for(const result of [customers,appointments,services,views]){
-if(result.error)throw result.error;
-}
-
-const customerRows=customers.data||[];
-const appointmentRows=appointments.data||[];
-const serviceRows=services.data||[];
-const viewRows=views.data||[];
-
-el("statCustomers").textContent=customerRows.length;
-el("statAppointments").textContent=appointmentRows.length;
-el("statServices").textContent=serviceRows.length;
-el("statViews").textContent=viewRows.length;
-
-el("customersTable").innerHTML=customerRows.map(c=>`
-<tr>
-<td>${escapeHTML(c.name)}</td>
-<td>${escapeHTML(c.phone)}</td>
-<td>${escapeHTML(c.interest||"")}</td>
-<td>${escapeHTML(c.location||"")}</td>
-<td>${escapeHTML(c.budget||"غير محدد")}</td>
-<td>${escapeHTML(c.created_at?new Date(c.created_at).toLocaleDateString("ar"): "")}</td>
-</tr>`).join("")||"<tr><td colspan='6'>لا يوجد زبائن مسجلون.</td></tr>";
-
-el("appointmentsTable").innerHTML=appointmentRows.map(a=>`
-<tr>
-<td>${escapeHTML(a.customer_name)}</td>
-<td>${escapeHTML(a.phone)}</td>
-<td>${escapeHTML(a.property_title||"")}</td>
-<td>${escapeHTML(a.appointment_date)} - ${escapeHTML(a.appointment_time)}</td>
-<td>${escapeHTML(a.status||"جديد")}</td>
-<td><button onclick="updateAppointment('${escapeHTML(a.id)}','تم التواصل')">تم التواصل</button></td>
-</tr>`).join("")||"<tr><td colspan='6'>لا توجد حجوزات.</td></tr>";
-
-el("servicesTable").innerHTML=serviceRows.map(s=>`
-<tr>
-<td>${escapeHTML(s.request_type)}</td>
-<td>${escapeHTML(s.customer_name)}</td>
-<td>${escapeHTML(s.phone)}</td>
-<td>${escapeHTML(s.location||"")}</td>
-<td>${escapeHTML(s.details||"")}</td>
-<td>${escapeHTML(s.status||"جديد")}</td>
-<td><button onclick="updateService('${escapeHTML(s.id)}','تم التواصل')">تم التواصل</button></td>
-</tr>`).join("")||"<tr><td colspan='7'>لا توجد طلبات.</td></tr>";
-
-const counts={};
-viewRows.forEach(v=>{
-counts[v.property_id]=(counts[v.property_id]||0)+1;
-});
-
-el("viewsTable").innerHTML=properties.map(p=>`
-<tr>
-<td>${escapeHTML(p.title)}</td>
-<td>${counts[String(p.id)]||0}</td>
-</tr>`).join("")||"<tr><td colspan='2'>لا توجد عقارات.</td></tr>";
-
-}catch(error){
-console.error(error);
-alert("تعذر تحميل بيانات الإدارة: "+error.message);
-}
-}
-
-async function updateAppointment(id,status){
-if(!currentUser)return;
-const {error}=await adminDB.from("appointments").update({status}).eq("id",id);
-if(error){alert("تعذر تحديث الموعد: "+error.message);return}
-await loadAdminData();
-}
-
-async function updateService(id,status){
-if(!currentUser)return;
-const {error}=await adminDB.from("service_requests").update({status}).eq("id",id);
-if(error){alert("تعذر تحديث الطلب: "+error.message);return}
-await loadAdminData();
-}
-
-// رفع الصور
 async function uploadPhoto(file){
-if(!file.type.startsWith("image/"))throw new Error("الملف المختار ليس صورة.");
-if(file.size>5*1024*1024)throw new Error("حجم الصورة يجب ألا يتجاوز 5 ميغابايت.");
-
-const extension=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
-const path=crypto.randomUUID()+"."+extension;
-
-const {error}=await adminDB.storage.from(STORAGE_BUCKET).upload(path,file,{
-upsert:false,contentType:file.type
-});
-
+if(!file.type.startsWith("image/"))throw new Error("الملف ليس صورة");
+if(file.size>5*1024*1024)throw new Error("حجم الصورة أكبر من 5 ميغابايت");
+const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-z0-9]/gi,"");
+const path=crypto.randomUUID()+"."+ext;
+const {error}=await adminDB.storage.from(STORAGE_BUCKET).upload(path,file,{upsert:false,contentType:file.type});
 if(error)throw error;
-
-const {data}=adminDB.storage.from(STORAGE_BUCKET).getPublicUrl(path);
-return data.publicUrl;
+return adminDB.storage.from(STORAGE_BUCKET).getPublicUrl(path).data.publicUrl;
 }
 
-// إضافة وتعديل العقارات
-el("propertyForm").addEventListener("submit",async event=>{
-event.preventDefault();
-
-if(!currentUser||currentUser.id!==ADMIN_ID){
-alert("يجب تسجيل الدخول كمدير أولاً.");
-return;
-}
-
-const button=el("saveButton");
-const message=el("saveMessage");
-button.disabled=true;
-button.textContent="جاري الحفظ...";
-message.textContent="";
-
+el("propertyForm").addEventListener("submit",async e=>{
+e.preventDefault();
+if(!currentUser||currentUser.id!==ADMIN_ID){alert("سجل دخول الإدارة أولاً");return}
+const b=el("saveButton");
+b.disabled=true;b.textContent="جاري الحفظ...";
 try{
 const id=el("propertyId").value;
 const photo=el("photo").files[0];
-const selectedType=el("propertyType").value;
-
 const record={
 title:el("title").value.trim(),
-category:selectedType,
-property_type:selectedType,
+category:el("propertyType").value,
+property_type:el("propertyType").value,
 location:el("location").value.trim(),
 area:Number(el("area").value)||null,
 price:Number(el("price").value)||null,
 description:el("description").value.trim()
 };
-
-if(!id)record.owner_id=currentUser.id;
 if(photo)record.image_url=await uploadPhoto(photo);
-
-let result;
-
-if(id){
-result=await adminDB.from("properties").update(record).eq("id",id);
-}else{
-result=await adminDB.from("properties").insert(record);
-}
-
+if(!id)record.owner_id=currentUser.id;
+const result=id
+?await adminDB.from("properties").update(record).eq("id",id)
+:await adminDB.from("properties").insert(record);
 if(result.error)throw result.error;
-
-alert(id?"تم تعديل العقار بنجاح.":"تمت إضافة العقار بنجاح.");
-resetForm();
-await loadProperties();
-await loadAdminData();
-
-}catch(error){
-console.error(error);
-message.textContent="حدث خطأ: "+error.message;
-alert("حدث خطأ: "+error.message);
-}finally{
-button.disabled=false;
-button.textContent="إضافة العقار";
-}
+alert("تم حفظ العقار بنجاح");
+resetForm();await loadProperties();
+}catch(err){alert("حدث خطأ: "+err.message);el("saveMessage").textContent=err.message}
+finally{b.disabled=false;b.textContent="إضافة العقار"}
 });
 
 function editProperty(id){
-const p=properties.find(item=>String(item.id)===String(id));
-if(!p)return;
-
+const p=properties.find(x=>String(x.id)===String(id));if(!p)return;
 el("propertyId").value=p.id;
 el("title").value=p.title||"";
 el("propertyType").value=p.category||p.property_type||"أراضٍ";
@@ -783,18 +372,10 @@ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 async function deleteProperty(id){
-if(!currentUser||currentUser.id!==ADMIN_ID)return;
-if(!confirm("هل تريد حذف هذا العقار؟"))return;
-
+if(!currentUser||!confirm("هل تريد حذف هذا العقار؟"))return;
 const {error}=await adminDB.from("properties").delete().eq("id",id);
-if(error){
-alert("تعذر الحذف: "+error.message);
-return;
-}
-
-alert("تم حذف العقار.");
-await loadProperties();
-await loadAdminData();
+if(error){alert(error.message);return}
+alert("تم حذف العقار");await loadProperties();
 }
 
 function resetForm(){
@@ -804,7 +385,102 @@ el("saveButton").textContent="إضافة العقار";
 el("saveMessage").textContent="";
 }
 
-// بدء الموقع
+async function submitRow(table,row,message){
+const {error}=await publicDB.from(table).insert(row);
+if(error){message.textContent="تعذر الإرسال: "+error.message;return false}
+message.textContent="تم استلام طلبك بنجاح. سيقوم المكتب بالتواصل معك.";
+return true;
+}
+
+el("appointmentForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const m=el("appointmentMessage");
+const property=properties.find(p=>String(p.id)===el("appointmentProperty").value);
+if(!property){m.textContent="اختر العقار أولاً";return}
+const ok=await submitRow("appointments",{
+property_id:String(property.id),
+property_title:property.title||"",
+customer_name:el("appointmentName").value.trim(),
+phone:el("appointmentPhone").value.trim(),
+appointment_date:el("appointmentDate").value,
+appointment_time:el("appointmentTime").value,
+notes:el("appointmentNotes").value.trim()
+},m);
+if(ok)e.target.reset();
+});
+
+async function submitServiceForm(form,kind){
+form.addEventListener("submit",async e=>{
+e.preventDefault();
+const f=e.target;
+const d=new FormData(f);
+const type=kind==="owner"?d.get("type"):kind;
+const row={
+request_type:type,
+customer_name:String(d.get("name")||"").trim(),
+phone:String(d.get("phone")||"").trim(),
+location:String(d.get("location")||"").trim(),
+details:String(d.get("details")||"").trim(),
+budget:d.get("budget")||null
+};
+const message=f.querySelector(".message");
+const ok=await submitRow("service_requests",row,message);
+if(ok)f.reset();
+});
+}
+
+submitServiceForm(el("valuationForm"),"طلب تخمين عقار");
+submitServiceForm(el("ownerForm"),"owner");
+
+el("customerForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const f=e.target,d=new FormData(f),m=f.querySelector(".message");
+const row={
+name:String(d.get("name")||"").trim(),
+phone:String(d.get("phone")||"").trim(),
+interest:String(d.get("interest")||""),
+location:String(d.get("location")||""),
+budget:Number(d.get("budget"))||null,
+notes:String(d.get("notes")||"")
+};
+const ok=await submitRow("customers",row,m);
+if(ok)f.reset();
+});
+
+async function loadAdminData(){
+if(!currentUser)return;
+const [a,r,c,v]=await Promise.all([
+adminDB.from("appointments").select("*").order("created_at",{ascending:false}),
+adminDB.from("service_requests").select("*").order("created_at",{ascending:false}),
+adminDB.from("customers").select("*").order("created_at",{ascending:false}),
+adminDB.from("property_views").select("property_id")
+]);
+const appointments=a.data||[],requests=r.data||[],customers=c.data||[],views=v.data||[];
+el("statAppointments").textContent=appointments.length;
+el("statRequests").textContent=requests.length;
+el("statViews").textContent=views.length;
+el("adminAppointments").innerHTML=appointments.length?appointments.map(x=>`
+<div class="record"><b>${safe(x.property_title)}</b><br>
+الاسم: ${safe(x.customer_name)}<br>الهاتف: ${safe(x.phone)}<br>
+الموعد: ${safe(x.appointment_date)} - ${safe(x.appointment_time)}<br>
+ملاحظات: ${safe(x.notes||"لا يوجد")}<br>
+الحالة: ${safe(x.status||"جديد")}
+</div>`).join(""):"لا توجد طلبات معاينة حالياً.";
+el("adminRequests").innerHTML=requests.length?requests.map(x=>`
+<div class="record"><b>${safe(x.request_type)}</b><br>
+الاسم: ${safe(x.customer_name)}<br>الهاتف: ${safe(x.phone)}<br>
+الموقع: ${safe(x.location||"")}<br>التفاصيل: ${safe(x.details||"")}<br>
+الميزانية: ${safe(x.budget||"غير محددة")}<br>
+الحالة: ${safe(x.status||"جديد")}
+</div>`).join(""):"لا توجد طلبات خدمات حالياً.";
+el("adminCustomers").innerHTML=customers.length?customers.map(x=>`
+<div class="record"><b>${safe(x.name)}</b><br>
+الهاتف: ${safe(x.phone)}<br>الاهتمام: ${safe(x.interest)}<br>
+المنطقة: ${safe(x.location||"")}<br>الميزانية: ${safe(x.budget||"غير محددة")}<br>
+ملاحظات: ${safe(x.notes||"لا يوجد")}
+</div>`).join(""):"لا توجد ملفات زبائن حالياً.";
+}
+
 checkSession();
 loadProperties();
 </script>
