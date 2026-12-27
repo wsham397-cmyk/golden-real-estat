@@ -34,9 +34,12 @@ a{color:#e6bd60;text-decoration:none}
 .search{margin:20px 0}
 .small{color:#aaa;font-size:13px}
 .message{white-space:pre-wrap;overflow-wrap:anywhere;color:#ffd778}
+.contact{display:block;margin:12px auto;padding:12px;border:1px solid #c49a36;border-radius:8px;max-width:300px}
+.share{display:inline-block;margin-top:12px;background:#247b43;color:white;padding:11px 15px;border-radius:7px;font-weight:bold}
 </style>
 </head>
 <body>
+
 <header>
   <div class="logo">المكتب الذهبي للعقارات</div>
   <p>يطا | مصداقية • أمانة • ثقة</p>
@@ -58,6 +61,7 @@ a{color:#e6bd60;text-decoration:none}
   <div class="admin" id="adminPanel">
     <h2>لوحة إدارة العقارات</h2>
     <p>أهلاً بك في إدارة المكتب الذهبي</p>
+
     <form id="propertyForm">
       <input id="propertyId" type="hidden">
 
@@ -92,20 +96,31 @@ a{color:#e6bd60;text-decoration:none}
       <button type="submit" id="saveButton">إضافة العقار</button>
       <button type="button" class="secondary" onclick="resetForm()">إلغاء التعديل</button>
     </form>
+
     <p id="saveMessage" class="message"></p>
     <button type="button" class="danger" onclick="logout()">تسجيل الخروج</button>
   </div>
 
   <h2>عقاراتنا المتاحة</h2>
   <input class="search" id="search" placeholder="ابحث عن عقار أو منطقة..." oninput="renderProperties()">
-  <div class="cards" id="properties"><p>جاري تحميل العقارات...</p></div>
+  <div class="cards" id="properties">
+    <p>جاري تحميل العقارات...</p>
+  </div>
 </div>
 
 <footer>
   <strong>المكتب الذهبي للعقارات – يطا</strong>
   <p>وضوح • صدق • ثقة • أمان</p>
-  <p>للاستفسار والحجز</p>
-  <a href="https://wa.me/970566111066">تواصل عبر واتساب</a>
+  <p>للاستفسار والتواصل:</p>
+
+  <a class="contact" href="https://wa.me/972569491486">
+    الرقم الأول: +972569491486
+  </a>
+
+  <a class="contact" href="https://wa.me/970566111066">
+    رقم المكتب: 0566111066
+  </a>
+
   <p>فتوح بجانب محكمة الصلح – يطا</p>
 </footer>
 
@@ -122,7 +137,11 @@ const publicDB = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
 });
 
 const adminDB = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-  auth: { persistSession: true, autoRefreshToken: true, storageKey: "golden-admin-auth" }
+  auth: {
+    persistSession: true,
+    autoRefreshToken: true,
+    storageKey: "golden-admin-auth"
+  }
 });
 
 let properties = [];
@@ -219,7 +238,8 @@ async function loadProperties() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    box.innerHTML = "<p>تعذر تحميل العقارات: " + escapeHTML(error.message) + "</p>";
+    box.innerHTML = "<p>تعذر تحميل العقارات: " +
+      escapeHTML(error.message) + "</p>";
     return;
   }
 
@@ -249,6 +269,24 @@ function renderProperties() {
       ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.title)}" loading="lazy">`
       : `<div style="height:200px;display:grid;place-items:center;color:#c49a36">المكتب الذهبي للعقارات</div>`;
 
+    const shareMessage =
+      "🏡 المكتب الذهبي للعقارات - يطا\n\n" +
+      "العقار: " + (p.title || "") + "\n" +
+      "النوع: " + type + "\n" +
+      "الموقع: " + (p.location || "") + "\n" +
+      "المساحة: " + (p.area || "غير محدد") + " متر\n" +
+      "السعر: " + (p.price || "عند الاستفسار") + " دينار\n" +
+      "التفاصيل: " + (p.description || "") + "\n\n" +
+      (p.image_url ? "صورة العقار: " + p.image_url + "\n\n" : "") +
+      "للتواصل:\n" +
+      "+972569491486\n" +
+      "0566111066\n\n" +
+      "شاهد عقاراتنا:\n" +
+      "https://wsham397-cmyk.github.io/golden-real-estat/";
+
+    const shareLink = "https://wa.me/?text=" +
+      encodeURIComponent(shareMessage);
+
     return `<div class="card">
       ${image}
       <div class="info">
@@ -256,9 +294,32 @@ function renderProperties() {
         <p>النوع: ${escapeHTML(type)}</p>
         <p>📍 ${escapeHTML(p.location || "")}</p>
         <p>المساحة: ${escapeHTML(p.area || "غير محدد")} م²</p>
-        <p class="price">${p.price ? escapeHTML(Number(p.price).toLocaleString("en")) + " دينار" : "السعر عند الاستفسار"}</p>
+        <p class="price">${
+          p.price
+            ? escapeHTML(Number(p.price).toLocaleString("en")) + " دينار"
+            : "السعر عند الاستفسار"
+        }</p>
         <p>${escapeHTML(p.description || "")}</p>
-        <a href="https://wa.me/970566111066?text=${encodeURIComponent("أرغب بالاستفسار عن: " + (p.title || "عقار"))}" target="_blank" rel="noopener">استفسر عبر واتساب</a>
+
+        <a class="share"
+           href="${shareLink}"
+           target="_blank"
+           rel="noopener">
+          مشاركة العقار عبر واتساب
+        </a>
+
+        <p>
+          <a href="https://wa.me/972569491486" target="_blank" rel="noopener">
+            استفسر عبر الرقم الأول
+          </a>
+        </p>
+
+        <p>
+          <a href="https://wa.me/970566111066" target="_blank" rel="noopener">
+            استفسر عبر رقم المكتب
+          </a>
+        </p>
+
         ${currentUser ? `<div class="actions">
           <button type="button" onclick="editProperty('${escapeHTML(p.id)}')">تعديل</button>
           <button type="button" class="danger" onclick="deleteProperty('${escapeHTML(p.id)}')">حذف</button>
@@ -283,7 +344,8 @@ async function uploadPhoto(file) {
 
   const path = (crypto.randomUUID
     ? crypto.randomUUID()
-    : Date.now() + "-" + Math.random().toString(16).slice(2)) + "." + extension;
+    : Date.now() + "-" + Math.random().toString(16).slice(2)) +
+    "." + extension;
 
   const { error } = await adminDB.storage
     .from(STORAGE_BUCKET)
