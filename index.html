@@ -40,7 +40,7 @@ footer{text-align:center;padding:25px;color:#999;border-top:1px solid #333;margi
   <h2 style="color:var(--gold)">العقارات المتاحة</h2>
   <div class="row">
    <input id="searchProperties" placeholder="ابحث بالاسم أو المنطقة أو النوع">
-   <select id="typeFilter"><option value="">كل أنواع العقارات</option><option>أرض</option><option>بيت</option><option>شقة</option><option>مخزن</option><option>عيادة</option><option>مكتب</option></select>
+   <select id="typeFilter"><option value="">كل أنواع العقارات</option><option value="أراضٍ">أراضٍ</option><option value="بيوت">بيوت</option><option value="شقق">شقق</option><option value="محلات ومخازن">محلات ومخازن</option><option value="إيجار">إيجار</option></select>
   </div>
   <div id="propertiesGrid" class="grid"><div class="empty">جاري تحميل العقارات...</div></div>
  </section>
@@ -90,7 +90,7 @@ footer{text-align:center;padding:25px;color:#999;border-top:1px solid #333;margi
     <h3>إضافة عقار / تعديل عقار</h3>
     <form id="propertyForm">
      <input type="hidden" name="id">
-     <div class="row"><div><label>عنوان العقار</label><input name="title" required></div><div><label>نوع العقار</label><select name="property_type"><option>أرض</option><option>بيت</option><option>شقة</option><option>مخزن</option><option>عيادة</option><option>مكتب</option></select></div><div><label>السعر</label><input name="price"></div></div>
+     <div class="row"><div><label>عنوان العقار</label><input name="title" required></div><div><label>نوع العقار</label><select name="property_type"><option value="أراضٍ">أراضٍ</option><option value="بيوت">بيوت</option><option value="شقق">شقق</option><option value="محلات ومخازن">محلات ومخازن</option><option value="إيجار">إيجار</option></select></div><div><label>السعر</label><input name="price"></div></div>
      <div class="row"><div><label>المنطقة</label><input name="location"></div><div><label>المساحة</label><input name="area"></div><div><label>حالة العقار</label><select name="status"><option>متاح</option><option>مباع</option><option>مؤجر</option></select></div></div>
      <label>الوصف والتفاصيل</label><textarea name="description"></textarea>
      <label>صورة العقار</label><input type="file" name="image" accept="image/*">
@@ -104,7 +104,7 @@ footer{text-align:center;padding:25px;color:#999;border-top:1px solid #333;margi
   </div>
  </section>
 </main>
-<footer>المكتب الذهبي للعقارات — يطا<br><span class="small">للتواصل: 0569491486</span></footer>
+<footer>المكتب الذهبي للعقارات — يطا<br><a href="https://wa.me/972569491486" target="_blank" rel="noopener">للتواصل عبر واتساب: +972569491486</a></footer>
 <script>
 "use strict";
 const SUPABASE_URL="https://mkwdkfsblgjtzcvyjaaq.supabase.co";
@@ -116,7 +116,8 @@ let properties=[],currentUser=null;
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const first=(o,keys,def="")=>{for(const k of keys)if(o&&o[k]!==undefined&&o[k]!==null&&o[k]!=="")return o[k];return def};
 const propTitle=p=>first(p,["title","property_title","name"],"عقار بدون عنوان");
-const propType=p=>first(p,["property_type","type","category"],"عقار");
+const normalizeType=value=>({"أرض":"أراضٍ","ارض":"أراضٍ","بيت":"بيوت","شقة":"شقق","مخزن":"محلات ومخازن","عيادة":"محلات ومخازن","مكتب":"محلات ومخازن"}[String(value||"").trim()]||String(value||"عقار").trim());
+const propType=p=>normalizeType(first(p,["category","property_type","type"],"عقار"));
 const propImage=p=>first(p,["image_url","image","photo","cover_image","main_image"],"");
 const propPrice=p=>first(p,["price","price_text","amount"],"السعر عند التواصل");
 const propLocation=p=>first(p,["location","area_name","address","region"],"يطا");
@@ -131,7 +132,7 @@ function renderProperties(){
  ${propImage(p)?`<img src="${esc(propImage(p))}" alt="صورة العقار" loading="lazy">`:`<div style="height:190px;background:#29251b;display:grid;place-items:center;color:#d6ad55">المكتب الذهبي</div>`}
  <h3>${esc(propTitle(p))}</h3><div class="muted">${esc(propType(p))} — ${esc(propLocation(p))}</div>
  <div class="price">${esc(propPrice(p))}</div><p>${esc(first(p,["description","details"],"للاستفسار عن التفاصيل يرجى التواصل معنا."))}</p>
- <div class="actions"><button class="primary" onclick="chooseAppointment('${esc(p.id)}')">طلب معاينة</button><a class="btn" href="${wa('0569491486')}" target="_blank" rel="noopener">واتساب</a></div>
+ <div class="actions"><button class="primary" onclick="chooseAppointment('${esc(p.id)}')">طلب معاينة</button><a class="btn" href="${wa('972569491486')}" target="_blank" rel="noopener">واتساب</a></div>
  </article>`).join(""):'<div class="empty">لا توجد عقارات مطابقة حالياً.</div>';
  $("appointmentProperty").innerHTML='<option value="">اختر العقار</option>'+properties.map(p=>`<option value="${esc(p.id)}">${esc(propTitle(p))}</option>`).join("");
 }
@@ -209,25 +210,50 @@ window.deleteProperty=async id=>{
 };
 $("resetProperty").onclick=()=>$("propertyForm").reset();
 $("propertyForm").addEventListener("submit",async e=>{
- e.preventDefault();const f=e.currentTarget,v=formObject(f),id=v.id;delete v.id;const file=f.elements.image.files[0];
+ e.preventDefault();
+ const f=e.currentTarget;
+ const raw=formObject(f);
+ const id=String(raw.id||"").trim();
+ const file=f.elements.image.files[0];
  message("propertyMsg","جارٍ حفظ العقار...");
- // يتم رفع الصورة اختيارياً إلى bucket property-images.
- if(file){
-  const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-z0-9]/gi,"");
-  const path="properties/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
-  const up=await db.storage.from("property-images").upload(path,file,{upsert:false});
-  if(up.error){message("propertyMsg","فشل رفع الصورة: "+up.error.message,true);return}
-  const pub=db.storage.from("property-images").getPublicUrl(path);
-  v.image_url=pub.data.publicUrl;
+ try{
+  const type=normalizeType(raw.property_type);
+  const details=String(raw.description||"").trim();
+  const areaText=String(raw.area||"").trim();
+  const priceText=String(raw.price||"").trim();
+  const isNumeric=value=>value!=="" && /^\d+(?:\.\d+)?$/.test(value);
+  const extra=[];
+  if(areaText && !isNumeric(areaText)) extra.push("تفاصيل المساحة: "+areaText);
+  if(priceText && !isNumeric(priceText)) extra.push("السعر: "+priceText);
+  const payload={
+   title:String(raw.title||"").trim(),
+   category:type,
+   location:String(raw.location||"").trim(),
+   description:[details,...extra].filter(Boolean).join("\n"),
+   status:String(raw.status||"متاح").trim()
+  };
+  // لا نرسل قيمة نصية إلى عمود رقمي؛ تُحفظ التفاصيل النصية داخل الوصف.
+  if(isNumeric(areaText)) payload.area=Number(areaText);
+  if(isNumeric(priceText)) payload.price=Number(priceText);
+  if(file && file.size>0){
+   const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-z0-9]/gi,"")||"jpg";
+   const path="properties/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+   const up=await db.storage.from("property-images").upload(path,file,{upsert:false,contentType:file.type||"image/jpeg"});
+   if(up.error) throw up.error;
+   payload.image_url=db.storage.from("property-images").getPublicUrl(path).data.publicUrl;
+  }
+  const result=id
+   ? await db.from("properties").update(payload).eq("id",id)
+   : await db.from("properties").insert(payload);
+  if(result.error) throw result.error;
+  f.reset();
+  await loadProperties();
+  message("propertyMsg","تم حفظ العقار بنجاح.");
+ }catch(error){
+  console.error("خطأ حفظ العقار:",error);
+  message("propertyMsg","تعذر الحفظ: "+(error.message||"خطأ غير معروف"),true);
  }
- // يحافظ على صورة العقار القديمة عند عدم اختيار صورة جديدة.
- const result=id?await db.from("properties").update(v).eq("id",id):await db.from("properties").insert(v);
- if(result.error){message("propertyMsg","تعذر حفظ العقار. تحقق من أسماء أعمدة جدول properties وسياسات RLS: "+result.error.message,true);return}
- f.reset();await loadProperties();message("propertyMsg","تم حفظ العقار بنجاح.");
 });
 window.addEventListener("error",e=>console.error("خطأ بالموقع:",e.message));
 window.addEventListener("unhandledrejection",e=>console.error("خطأ بالاتصال:",e.reason));
-(async()=>{await loadProperties();await checkAdmin();})();
-</script>
-</body>
-</html>
+(async()=>{await loadProperti
