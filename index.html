@@ -256,4 +256,7 @@ $("propertyForm").addEventListener("submit",async e=>{
 });
 window.addEventListener("error",e=>console.error("خطأ بالموقع:",e.message));
 window.addEventListener("unhandledrejection",e=>console.error("خطأ بالاتصال:",e.reason));
-(async()=>{await loadProperti
+(async()=>{await loadProperties();await checkAdmin();})();
+</script>
+</body>
+</html>
