@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -65,13 +66,11 @@ a{color:#e6bd60;text-decoration:none}
 
       <label for="propertyType">نوع العقار</label>
       <select id="propertyType" required>
-        <option value="أرض">أرض</option>
-        <option value="بيت">بيت</option>
-        <option value="شقة">شقة</option>
-        <option value="مخزن">مخزن</option>
-        <option value="عيادة">عيادة</option>
-        <option value="مكتب">مكتب</option>
-        <option value="أخرى">أخرى</option>
+        <option value="أراضٍ">أراضٍ</option>
+        <option value="بيوت">بيوت</option>
+        <option value="شقق">شقق</option>
+        <option value="محلات ومخازن">محلات ومخازن</option>
+        <option value="إيجار">إيجار</option>
       </select>
 
       <label for="location">الموقع</label>
@@ -113,7 +112,6 @@ a{color:#e6bd60;text-decoration:none}
 <script>
 "use strict";
 
-// إعدادات مشروع Supabase الحالي
 const SUPABASE_URL = "https://mkwdkfsblgjtzcvyjaaq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Vvuh1p10JsNw0sY5qLLvMw_mUBUrHGj";
 const ADMIN_ID = "dfb5b368-3439-414d-bfb3-79310edb6064";
@@ -122,6 +120,7 @@ const STORAGE_BUCKET = "property-images";
 const publicDB = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: { persistSession: false, autoRefreshToken: false }
 });
+
 const adminDB = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: { persistSession: true, autoRefreshToken: true, storageKey: "golden-admin-auth" }
 });
@@ -129,16 +128,27 @@ const adminDB = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
 let properties = [];
 let currentUser = null;
 
-function el(id) { return document.getElementById(id); }
+function el(id) {
+  return document.getElementById(id);
+}
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   }[c]));
 }
 
-function showLogin() { el("loginBox").style.display = "block"; }
-function hideLogin() { el("loginBox").style.display = "none"; }
+function showLogin() {
+  el("loginBox").style.display = "block";
+}
+
+function hideLogin() {
+  el("loginBox").style.display = "none";
+}
 
 async function login() {
   const email = el("email").value.trim();
@@ -151,7 +161,11 @@ async function login() {
   }
 
   message.textContent = "جاري تسجيل الدخول...";
-  const { data, error } = await adminDB.auth.signInWithPassword({ email, password });
+
+  const { data, error } = await adminDB.auth.signInWithPassword({
+    email,
+    password
+  });
 
   if (error) {
     message.textContent = "تعذر الدخول: " + error.message;
@@ -172,8 +186,11 @@ async function login() {
 
 async function checkSession() {
   const { data, error } = await adminDB.auth.getSession();
+
   if (error) console.error(error);
+
   const user = data.session?.user;
+
   if (user && user.id === ADMIN_ID) {
     currentUser = user;
     await updateAdmin();
@@ -217,7 +234,7 @@ function renderProperties() {
   const filtered = properties.filter(p =>
     String(p.title || "").toLowerCase().includes(term) ||
     String(p.location || "").toLowerCase().includes(term) ||
-    String(p.property_type || p.category || "").toLowerCase().includes(term)
+    String(p.category || p.property_type || "").toLowerCase().includes(term)
   );
 
   if (!filtered.length) {
@@ -226,7 +243,8 @@ function renderProperties() {
   }
 
   box.innerHTML = filtered.map(p => {
-    const type = p.property_type || p.category || "عقار";
+    const type = p.category || p.property_type || "عقار";
+
     const image = p.image_url
       ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.title)}" loading="lazy">`
       : `<div style="height:200px;display:grid;place-items:center;color:#c49a36">المكتب الذهبي للعقارات</div>`;
@@ -254,20 +272,32 @@ async function uploadPhoto(file) {
   if (!file.type.startsWith("image/")) {
     throw new Error("الملف المختار ليس صورة.");
   }
+
   if (file.size > 5 * 1024 * 1024) {
     throw new Error("حجم الصورة يجب ألا يتجاوز 5 ميغابايت.");
   }
 
-  const extension = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
-  const path = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2)) + "." + extension;
+  const extension = (file.name.split(".").pop() || "jpg")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+
+  const path = (crypto.randomUUID
+    ? crypto.randomUUID()
+    : Date.now() + "-" + Math.random().toString(16).slice(2)) + "." + extension;
 
   const { error } = await adminDB.storage
     .from(STORAGE_BUCKET)
-    .upload(path, file, { upsert: false, contentType: file.type });
+    .upload(path, file, {
+      upsert: false,
+      contentType: file.type
+    });
 
   if (error) throw error;
 
-  const { data } = adminDB.storage.from(STORAGE_BUCKET).getPublicUrl(path);
+  const { data } = adminDB.storage
+    .from(STORAGE_BUCKET)
+    .getPublicUrl(path);
+
   return data.publicUrl;
 }
 
@@ -281,6 +311,7 @@ el("propertyForm").addEventListener("submit", async event => {
 
   const button = el("saveButton");
   const message = el("saveMessage");
+
   button.disabled = true;
   button.textContent = "جاري الحفظ...";
   message.textContent = "";
@@ -290,11 +321,12 @@ el("propertyForm").addEventListener("submit", async event => {
   try {
     const id = el("propertyId").value;
     const photo = el("photo").files[0];
-    const selectedType = el("propertyType").value.trim() || "أرض";
+    const selectedType = el("propertyType").value;
 
-    if (photo) uploadedImageUrl = await uploadPhoto(photo);
+    if (photo) {
+      uploadedImageUrl = await uploadPhoto(photo);
+    }
 
-    // ملاحظة الإصلاح: إرسال category بقيمة فعلية دائماً، وليس null.
     const record = {
       title: el("title").value.trim(),
       category: selectedType,
@@ -305,25 +337,39 @@ el("propertyForm").addEventListener("submit", async event => {
       description: el("description").value.trim()
     };
 
-    if (!id) record.owner_id = currentUser.id;
-    if (uploadedImageUrl) record.image_url = uploadedImageUrl;
+    if (!id) {
+      record.owner_id = currentUser.id;
+    }
+
+    if (uploadedImageUrl) {
+      record.image_url = uploadedImageUrl;
+    }
 
     let result;
+
     if (id) {
-      result = await adminDB.from("properties").update(record).eq("id", id);
+      result = await adminDB
+        .from("properties")
+        .update(record)
+        .eq("id", id);
     } else {
-      result = await adminDB.from("properties").insert(record);
+      result = await adminDB
+        .from("properties")
+        .insert(record);
     }
 
     if (result.error) throw result.error;
 
     alert(id ? "تم تعديل العقار بنجاح." : "تمت إضافة العقار بنجاح.");
+
     resetForm();
     await loadProperties();
+
   } catch (error) {
     console.error("Property save error:", error);
     message.textContent = "حدث خطأ: " + (error.message || String(error));
     alert("حدث خطأ: " + (error.message || String(error)));
+
   } finally {
     button.disabled = false;
     button.textContent = "إضافة العقار";
@@ -332,24 +378,38 @@ el("propertyForm").addEventListener("submit", async event => {
 
 function editProperty(id) {
   const p = properties.find(item => String(item.id) === String(id));
+
   if (!p) return;
 
   el("propertyId").value = p.id;
   el("title").value = p.title || "";
-  el("propertyType").value = p.property_type || p.category || "أخرى";
+
+  const savedType = p.category || p.property_type || "أراضٍ";
+  el("propertyType").value = savedType;
+
   el("location").value = p.location || "";
   el("area").value = p.area ?? "";
   el("price").value = p.price ?? "";
   el("description").value = p.description || "";
+
   el("saveButton").textContent = "حفظ التعديلات";
-  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
 async function deleteProperty(id) {
   if (!currentUser || currentUser.id !== ADMIN_ID) return;
+
   if (!confirm("هل تريد حذف هذا العقار؟")) return;
 
-  const { error } = await adminDB.from("properties").delete().eq("id", id);
+  const { error } = await adminDB
+    .from("properties")
+    .delete()
+    .eq("id", id);
+
   if (error) {
     alert("تعذر الحذف: " + error.message);
     return;
