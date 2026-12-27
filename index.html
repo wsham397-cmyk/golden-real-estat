@@ -1,31 +1,42 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>المكتب الذهبي للعقارات | يطا</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المكتب الذهبي للعقارات - يطا</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f7f6f2;color:#222}
-header{background:#111;color:white;padding:22px 16px;text-align:center;border-bottom:4px solid #c6a34a}
-.logo{font-size:27px;font-weight:bold;color:#e1c16b}
-header p{margin:9px 0 0;color:#ddd;font-size:14px}
-nav{background:#202020;padding:13px;text-align:center}
-nav a{color:#f1d58b;text-decoration:none;margin:0 9px;font-size:14px}
-.hero{padding:55px 20px;text-align:center;background:linear-gradient(135deg,#171717,#383024);color:white}
-.hero h1{font-size:29px;margin:0 0 15px}
-.hero p{line-height:2;color:#eee}
-.gold{color:#e3c16c}
-.btn{display:inline-block;background:#c6a34a;color:#171717;padding:13px 23px;border-radius:7px;text-decoration:none;font-weight:bold;margin-top:12px}
-section{padding:35px 17px;text-align:center}
-h2{color:#9b792d;margin-bottom:12px}
-.intro{line-height:2;color:#555;max-width:650px;margin:auto}
-.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
-.category{background:white;padding:23px 8px;border:1px solid #e4dfd2;border-radius:10px;font-weight:bold}
-.category span{display:block;color:#b28b35;margin-bottom:8px;font-size:19px}
-.contact{background:#171717;color:white}
-.contact p{line-height:2}
-footer{background:#0c0c0c;color:#bbb;text-align:center;padding:17px;font-size:13px}
+body{margin:0;font-family:Tahoma,Arial;background:#f7f6f2;color:#222}
+header{background:#151515;color:white;text-align:center;padding:25px 12px;border-bottom:4px solid #c6a34a}
+.logo{font-size:25px;color:#e3c36f;font-weight:bold}
+header p{color:#ddd;font-size:13px}
+nav{background:#222;padding:13px;text-align:center}
+nav a{color:#e5c879;text-decoration:none;margin:8px;font-size:14px}
+.hero{background:linear-gradient(130deg,#171717,#423722);color:white;text-align:center;padding:40px 15px}
+.hero h1{font-size:27px}
+.gold{color:#e4c46d}
+button,.btn{background:#bd9944;color:#171717;border:0;padding:12px 18px;border-radius:6px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+section{padding:25px 14px;max-width:950px;margin:auto}
+h2{color:#98752b;text-align:center}
+.filters,.formbox{background:white;border:1px solid #e6dfce;padding:15px;border-radius:10px;margin:15px 0}
+input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:6px;font:14px Tahoma}
+textarea{min-height:80px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.item{background:white;border:1px solid #e5dfd1;border-radius:10px;overflow:hidden}
+.item img{width:100%;height:175px;object-fit:cover;background:#eee}
+.item .info{padding:13px}
+.price{color:#98752b;font-weight:bold;font-size:18px}
+.muted{color:#777;font-size:13px;line-height:1.8}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.secondary{background:#333;color:white}
+.danger{background:#a83232;color:white}
+.hidden{display:none}
+.contact{background:#171717;color:white;text-align:center;padding:30px 15px}
+.contact h2{color:#e4c46d}
+footer{text-align:center;background:#111;color:#aaa;padding:17px;font-size:12px}
+.status{text-align:center;padding:10px;color:#80601f}
 </style>
 </head>
 <body>
@@ -33,55 +44,232 @@ footer{background:#0c0c0c;color:#bbb;text-align:center;padding:17px;font-size:13
 <header>
 <div class="logo">المكتب الذهبي للعقارات</div>
 <p>ثقة • أمانة • مصداقية</p>
+<p>يطا – فتوح بجانب محكمة الصلح – مجمع الأخوين</p>
 </header>
 
 <nav>
 <a href="#home">الرئيسية</a>
-<a href="#services">خدماتنا</a>
+<a href="#properties">العقارات</a>
 <a href="#about">عن المكتب</a>
 <a href="#contact">اتصل بنا</a>
 </nav>
 
 <div class="hero" id="home">
 <h1>عقارك يبدأ من <span class="gold">الثقة</span></h1>
-<p>وجهتك العقارية في مدينة يطا<br>
-بيع وشراء وتأجير وتخمين العقارات</p>
-<a class="btn" href="https://wa.me/972566111066">تواصل معنا عبر واتساب</a>
+<p>بيع وشراء وتأجير وتخمين العقارات في مدينة يطا</p>
+<a class="btn" href="https://wa.me/972566111066">تواصل عبر واتساب</a>
 </div>
 
-<section id="services">
-<h2>خدماتنا العقارية</h2>
-<p class="intro">نرافقك في رحلتك العقارية بكل وضوح واهتمام، من أول استفسار وحتى إتمام الصفقة.</p>
-<div class="categories">
-<div class="category"><span>01</span>أراضٍ</div>
-<div class="category"><span>02</span>بيوت</div>
-<div class="category"><span>03</span>شقق سكنية</div>
-<div class="category"><span>04</span>محلات ومخازن</div>
-<div class="category"><span>05</span>عقارات للإيجار</div>
-<div class="category"><span>06</span>تخمين عقاري</div>
+<section id="properties">
+<h2>العقارات المعروضة</h2>
+<div class="filters">
+<input id="search" placeholder="ابحث حسب المنطقة أو اسم العقار">
+<select id="filterCategory">
+<option value="">كل أنواع العقارات</option>
+<option>أراضٍ</option><option>بيوت</option><option>شقق</option>
+<option>محلات ومخازن</option><option>إيجار</option>
+</select>
+<button onclick="loadProperties()">بحث</button>
+</div>
+<div id="list" class="grid"></div>
+<div id="message" class="status">جاري تحميل العقارات...</div>
+</section>
+
+<section id="admin">
+<h2>لوحة إدارة المكتب</h2>
+<div id="loginBox" class="formbox">
+<p>تسجيل دخول المدير</p>
+<input id="email" type="email" placeholder="البريد الإلكتروني">
+<input id="password" type="password" placeholder="كلمة المرور">
+<button onclick="login()">دخول المدير</button>
+<p id="loginMessage" class="muted"></p>
+</div>
+
+<div id="adminBox" class="hidden">
+<div class="formbox">
+<p id="adminWelcome">أهلاً بك في لوحة الإدارة</p>
+<button class="secondary" onclick="logout()">تسجيل الخروج</button>
+<hr>
+<h3 id="formTitle">إضافة عقار جديد</h3>
+<input id="propertyTitle" placeholder="عنوان العقار">
+<select id="category">
+<option>أراضٍ</option><option>بيوت</option><option>شقق</option>
+<option>محلات ومخازن</option><option>إيجار</option>
+</select>
+<input id="location" placeholder="المنطقة / الموقع">
+<input id="area" type="number" placeholder="المساحة بالمتر المربع">
+<input id="price" type="number" placeholder="السعر">
+<select id="currency"><option>دينار</option><option>شيكل</option><option>دولار</option></select>
+<textarea id="description" placeholder="تفاصيل العقار"></textarea>
+<input id="images" placeholder="رابط صورة أو أكثر (افصل بين الروابط بفاصلة)">
+<select id="status"><option value="published">نشر العقار للزبائن</option><option value="draft">حفظ كمسودة</option></select>
+<button onclick="saveProperty()">حفظ العقار</button>
+<button class="secondary" onclick="clearForm()">إلغاء التعديل</button>
+<p id="saveMessage" class="muted"></p>
+</div>
+<h3>إدارة العقارات</h3>
+<div id="adminList" class="grid"></div>
 </div>
 </section>
 
 <section id="about">
 <h2>من نحن؟</h2>
-<p class="intro">
-المكتب الذهبي للعقارات في يطا، نسعى لتقديم خدمات عقارية قائمة على الصدق والشفافية وحفظ حقوق جميع الأطراف.
-</p>
+<p class="muted" style="text-align:center">المكتب الذهبي للعقارات في يطا. نعمل على تقديم خدمات عقارية قائمة على الصدق والشفافية وحفظ حقوق جميع الأطراف.</p>
 </section>
 
-<section class="contact" id="contact">
-<h2 class="gold">يسعدنا تواصلكم</h2>
-<p>فتوح بجانب محكمة الصلح – مجمع الأخوين<br>
-يطا – فلسطين</p>
+<div class="contact" id="contact">
+<h2>يسعدنا تواصلكم</h2>
+<p>فتوح بجانب محكمة الصلح – مجمع الأخوين، يطا</p>
 <p>هاتف المكتب: 0566111066</p>
 <a class="btn" href="tel:0566111066">اتصل بالمكتب</a>
-<br>
-<a class="btn" href="https://wa.me/972566111066">راسلنا واتساب</a>
-</section>
+<a class="btn" href="https://wa.me/972566111066">واتساب</a>
+</div>
+<footer>جميع الحقوق محفوظة © المكتب الذهبي للعقارات</footer>
 
-<footer>
-جميع الحقوق محفوظة © المكتب الذهبي للعقارات
-</footer>
+<script>
+const SUPABASE_URL = "https://mkwdkfsblgjtzcvyjaaq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Vvuh1p10JsNw0sY5qLLvMw_mUBUrHGj";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let editingId = null;
 
+function el(id){return document.getElementById(id)}
+function safe(value){
+ return String(value ?? "").replace(/[&<>"']/g, c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function imageFor(p){
+ const first = Array.isArray(p.images) ? p.images[0] : "";
+ return first || "https://placehold.co/600x400?text=Golden+Real+Estate";
+}
+function card(p,admin=false){
+ const html = `<article class="item">
+ <img src="${safe(imageFor(p))}" alt="صورة العقار" onerror="this.src='https://placehold.co/600x400?text=Property'">
+ <div class="info">
+ <h3>${safe(p.title)}</h3>
+ <div class="muted">${safe(p.category)} – ${safe(p.location)}</div>
+ <p class="price">${p.price == null ? "السعر عند الاستفسار" : safe(p.price)+" "+safe(p.currency || "دينار")}</p>
+ <p class="muted">المساحة: ${p.area_sqm == null ? "غير محددة" : safe(p.area_sqm)+" م²"}</p>
+ <p class="muted">${safe(p.description || "")}</p>
+ ${admin ? `<p class="muted">الحالة: ${p.status==="published"?"منشور":"مسودة"}</p>
+ <div class="actions">
+ <button onclick="editProperty('${p.id}')">تعديل</button>
+ <button class="danger" onclick="deleteProperty('${p.id}')">حذف</button>
+ </div>` :
+ `<a class="btn" href="https://wa.me/972566111066?text=${encodeURIComponent("أرغب بالاستفسار عن: "+p.title)}">استفسار واتساب</a>`}
+ </div></article>`;
+ return html;
+}
+async function loadProperties(){
+ el("message").textContent="جاري تحميل العقارات...";
+ let query=db.from("properties").select("*").eq("status","published").order("created_at",{ascending:false});
+ const cat=el("filterCategory").value;
+ const term=el("search").value.trim();
+ if(cat) query=query.eq("category",cat);
+ if(term) query=query.or(`title.ilike.%${term}%,location.ilike.%${term}%`);
+ const {data,error}=await query;
+ if(error){el("message").textContent="تعذر تحميل العقارات. حاول لاحقاً.";return;}
+ el("list").innerHTML=data.length?data.map(p=>card(p)).join(""):"لا توجد عقارات منشورة حالياً.";
+ el("message").textContent="";
+}
+async function login(){
+ el("loginMessage").textContent="جاري تسجيل الدخول...";
+ const {data,error}=await db.auth.signInWithPassword({
+ email:el("email").value.trim(),password:el("password").value
+ });
+ if(error){el("loginMessage").textContent="تعذر الدخول: "+error.message;return;}
+ await checkSession();
+}
+async function logout(){
+ await db.auth.signOut();
+ el("adminBox").classList.add("hidden");
+ el("loginBox").classList.remove("hidden");
+ clearForm();
+ loadProperties();
+}
+async function checkSession(){
+ const {data}=await db.auth.getSession();
+ if(!data.session){
+  el("adminBox").classList.add("hidden");
+  el("loginBox").classList.remove("hidden");
+  return;
+ }
+ const {data:admin,error}=await db.from("admins").select("user_id").eq("user_id",data.session.user.id).maybeSingle();
+ if(error || !admin){
+  el("loginMessage").textContent="هذا الحساب غير مسجل كمدير للموقع.";
+  await db.auth.signOut();
+  return;
+ }
+ el("loginBox").classList.add("hidden");
+ el("adminBox").classList.remove("hidden");
+ el("adminWelcome").textContent="أهلاً بك، "+data.session.user.email;
+ await loadAdminProperties();
+}
+async function loadAdminProperties(){
+ const {data,error}=await db.from("properties").select("*").order("created_at",{ascending:false});
+ if(error){el("adminList").textContent="تعذر تحميل قائمة العقارات.";return;}
+ el("adminList").innerHTML=data.length?data.map(p=>card(p,true)).join(""):"لم تضف أي عقارات بعد.";
+}
+async function saveProperty(){
+ const title=el("propertyTitle").value.trim();
+ const location=el("location").value.trim();
+ if(!title || !location){el("saveMessage").textContent="يرجى كتابة عنوان العقار والمنطقة.";return;}
+ const imageList=el("images").value.split(",").map(x=>x.trim()).filter(Boolean);
+ const record={
+  title,category:el("category").value,location,
+  area_sqm:el("area").value?Number(el("area").value):null,
+  price:el("price").value?Number(el("price").value):null,
+  currency:el("currency").value,
+  description:el("description").value.trim(),
+  images:imageList,status:el("status").value
+ };
+ el("saveMessage").textContent="جاري الحفظ...";
+ const result=editingId
+  ? await db.from("properties").update(record).eq("id",editingId)
+  : await db.from("properties").insert(record);
+ if(result.error){el("saveMessage").textContent="تعذر الحفظ: "+result.error.message;return;}
+ el("saveMessage").textContent="تم حفظ العقار بنجاح.";
+ clearForm();
+ await loadAdminProperties();
+ await loadProperties();
+}
+async function editProperty(id){
+ const {data,error}=await db.from("properties").select("*").eq("id",id).single();
+ if(error){alert("تعذر فتح العقار للتعديل.");return;}
+ editingId=id;
+ el("propertyTitle").value=data.title||"";
+ el("category").value=data.category||"أراضٍ";
+ el("location").value=data.location||"";
+ el("area").value=data.area_sqm??"";
+ el("price").value=data.price??"";
+ el("currency").value=data.currency||"دينار";
+ el("description").value=data.description||"";
+ el("images").value=(data.images||[]).join(", ");
+ el("status").value=data.status||"draft";
+ el("formTitle").textContent="تعديل العقار";
+ el("saveMessage").textContent="أنت تعدّل عقاراً موجوداً.";
+ el("propertyTitle").scrollIntoView({behavior:"smooth",block:"center"});
+}
+async function deleteProperty(id){
+ if(!confirm("هل أنت متأكد من حذف هذا العقار؟"))return;
+ const {error}=await db.from("properties").delete().eq("id",id);
+ if(error){alert("تعذر الحذف: "+error.message);return;}
+ await loadAdminProperties();
+ await loadProperties();
+}
+function clearForm(){
+ editingId=null;
+ ["propertyTitle","location","area","price","description","images"].forEach(id=>el(id).value="");
+ el("category").value="أراضٍ";
+ el("currency").value="دينار";
+ el("status").value="published";
+ el("formTitle").textContent="إضافة عقار جديد";
+}
+el("filterCategory").addEventListener("change",loadProperties);
+el("search").addEventListener("input",loadProperties);
+db.auth.onAuthStateChange(()=>{setTimeout(checkSession,0);});
+loadProperties();
+checkSession();
+</script>
 </body>
 </html>
