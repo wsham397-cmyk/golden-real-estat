@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "المكتب الذهبي للعقارات",
+    "slug": "golden-real-estate-yatta",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "goldenrealestate",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ps.goldenrealestate.yatta"
+    },
+    "android": {
+      "package": "ps.goldenrealestate.yatta",
+      "adaptiveIcon": {
+        "backgroundColor": "#101010"
+      }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "REPLACE_WITH_EXPO_PROJECT_ID"
+      }
+    }
+  }
+}
