@@ -1,0 +1,10 @@
+{
+  "appId": "com.goldeno.realestate",
+  "appName": "المكتب الذهبي للعقارات",
+  "webDir": "www",
+  "server": {
+    "url": "https://wsham397-cmyk.github.io/golden-real-estat/",
+    "cleartext": false,
+    "androidScheme": "https"
+  }
+}
