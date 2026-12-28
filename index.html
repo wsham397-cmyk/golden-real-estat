@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:#f5f5f5;font-family:Tahoma,Arial,sans-serif;line-height:1.7}
 header{background:#080808;border-bottom:1px solid var(--gold);padding:20px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{color:var(--gold);font-size:24px;font-weight:bold}
+.brand-wrap{display:flex;align-items:center;gap:12px}.brand-logo{width:68px;height:68px;flex:none;border-radius:50%;background:#f4efe4;padding:5px;border:1px solid var(--gold);box-shadow:0 0 18px #d6ad5533}.brand{color:var(--gold);font-size:24px;font-weight:bold}.brand-copy{display:flex;flex-direction:column;gap:2px}
 .sub{color:#ccc;font-size:13px}
 nav,.actions,.tabs{display:flex;gap:8px;flex-wrap:wrap}
 button,a.btn{border:1px solid var(--gold);background:transparent;color:var(--gold);padding:9px 14px;border-radius:8px;text-decoration:none;cursor:pointer;font:inherit}
@@ -43,9 +43,18 @@ footer{text-align:center;padding:25px;color:#999;border-top:1px solid #333;margi
 </head>
 <body>
 <header>
- <div>
-  <div class="brand">المكتب الذهبي للعقارات</div>
-  <div class="sub">يطا — بيع • شراء • تخمين • تأجير</div>
+ <div class="brand-wrap">
+  <svg class="brand-logo" viewBox="0 0 120 120" role="img" aria-label="شعار المكتب الذهبي">
+   <circle cx="60" cy="60" r="55" fill="#f4efe4" stroke="#d6ad55" stroke-width="2"/>
+   <path d="M18 83V51l15-11v43M38 83V23l17-9v69M64 83V38l16-13v58M85 83V49l17-12v46" fill="#d6ad55" stroke="#161616" stroke-width="2.5" stroke-linejoin="round"/>
+   <path d="M13 86L60 49l47 37H90L60 63 30 86Z" fill="#d6ad55" stroke="#161616" stroke-width="2.5" stroke-linejoin="round"/>
+   <path d="M51 86V74h18v12" fill="#f4efe4" stroke="#161616" stroke-width="2"/>
+   <path d="M51 32h6m-6 7h6m-6 7h6m23-1h6m-6 7h6" stroke="#161616" stroke-width="2"/>
+  </svg>
+  <div class="brand-copy">
+   <div class="brand">المكتب الذهبي للعقارات</div>
+   <div class="sub">يطا — بيع • شراء • تخمين • تأجير</div>
+  </div>
  </div>
  <nav>
   <a class="btn" href="#properties">العقارات</a>
