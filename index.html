@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>المكتب الذهبي للعقارات | يطا</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/svg+xml" href="app-icon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0d10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="المكتب الذهبي">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="app-icon.svg">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--gold:#d6ad55;--bg:#101010;--panel:#1b1b1b;--muted:#aaa;--line:#383838}
@@ -108,6 +114,8 @@ footer a{color:var(--gold2)}
   <p>المكتب الذهبي للعقارات — يطا</p>
   <p class="muted">وضوح • صدق • ثقة • أمانة</p>
   <a class="btn primary" href="https://wa.me/972569491486" target="_blank" rel="noopener">تواصل معنا عبر واتساب</a>
+  <button id="installAppBtn" class="primary" type="button" style="margin:10px 6px;display:none">تثبيت التطبيق على الهاتف</button>
+  <p id="installHelp" class="muted small" aria-live="polite"></p>
  </section>
 
  <section id="properties" class="section">
@@ -602,6 +610,37 @@ $("propertyForm").addEventListener("submit",async e=>{
  }
 });
 
+// تثبيت التطبيق على Android والمتصفحات الداعمة
+let deferredInstallPrompt=null;
+const installButton=$("installAppBtn");
+const installHelp=$("installHelp");
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();
+ deferredInstallPrompt=event;
+ installButton.style.display="inline-block";
+});
+installButton.addEventListener("click",async()=>{
+ if(deferredInstallPrompt){
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt=null;
+  installButton.style.display="none";
+ }else{
+  installHelp.textContent="للتثبيت: افتح قائمة المتصفح ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».";
+ }
+});
+window.addEventListener("appinstalled",()=>{
+ installButton.style.display="none";
+ installHelp.textContent="تم تثبيت التطبيق بنجاح.";
+});
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone){
+ installButton.style.display="inline-block";
+ installButton.textContent="طريقة تثبيت التطبيق";
+ installButton.addEventListener("click",()=>{installHelp.textContent="افتح هذا الرابط في Safari، ثم اضغط زر المشاركة واختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».";});
+}
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("تعذر تشغيل التخزين المؤقت:",err)));
+}
 window.addEventListener("error",e=>console.error("خطأ بالموقع:",e.message));
 window.addEventListener("unhandledrejection",e=>console.error("خطأ بالاتصال:",e.reason));
 
