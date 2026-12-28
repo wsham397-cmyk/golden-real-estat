@@ -15,11 +15,6 @@
       "adaptiveIcon": {
         "backgroundColor": "#101010"
       }
-    },
-    "extra": {
-      "eas": {
-        "projectId": "REPLACE_WITH_EXPO_PROJECT_ID"
-      }
     }
   }
 }
