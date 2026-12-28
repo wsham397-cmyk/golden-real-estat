@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "mobile-wrapper/**"
+      - "index.html"
       - ".github/workflows/build-android.yml"
   workflow_dispatch:
 
