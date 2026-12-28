@@ -508,8 +508,59 @@ $("propertyForm").addEventListener("submit",async e=>{
   const extra=[];
 
   if(areaText&&!isNumeric(areaText))extra.push("تفاصيل المساحة: "+areaText);
+  if(areaText&&!isNumeric(areaText))extra.push("تفاصيل المساحة: "+areaText);
   if(priceText&&!isNumeric(priceText))extra.push("السعر: "+priceText);
 
   // قاعدة البيانات تقبل published أو draft فقط.
   const payload={
-   title
+   title:String(raw.title||"").trim(),
+   category:type,
+   location:String(raw.location||"").trim(),
+   description:[details,...extra].filter(Boolean).join("\n"),
+   status:raw.status==="draft"?"draft":"published"
+  };
+
+  if(isNumeric(areaText))payload.area=Number(areaText);
+  if(isNumeric(priceText))payload.price=Number(priceText);
+
+  // عند عدم اختيار صورة جديدة، لا نرسل image_url، فتبقى الصورة القديمة.
+  if(file&&file.size>0){
+   const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-z0-9]/gi,"")||"jpg";
+   const path="properties/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+
+   const up=await db.storage.from("property-images").upload(path,file,{
+    upsert:false,
+    contentType:file.type||"image/jpeg"
+   });
+
+   if(up.error)throw up.error;
+   payload.image_url=db.storage.from("property-images").getPublicUrl(path).data.publicUrl;
+  }
+
+  const result=id
+   ?await db.from("properties").update(payload).eq("id",id)
+   :await db.from("properties").insert(payload);
+
+  if(result.error)throw result.error;
+
+  f.reset();
+  f.elements.id.value="";
+  await loadProperties();
+  message("propertyMsg","تم حفظ العقار بنجاح.");
+
+ }catch(error){
+  console.error("خطأ حفظ العقار:",error);
+  message("propertyMsg","تعذر الحفظ: "+(error.message||"خطأ غير معروف"),true);
+ }
+});
+
+window.addEventListener("error",e=>console.error("خطأ بالموقع:",e.message));
+window.addEventListener("unhandledrejection",e=>console.error("خطأ بالاتصال:",e.reason));
+
+(async()=>{
+ await loadProperties();
+ await checkAdmin();
+})();
+</script>
+</body>
+</html>
