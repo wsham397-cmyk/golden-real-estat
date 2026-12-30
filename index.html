@@ -273,12 +273,24 @@ const $=id=>document.getElementById(id);
 let properties=[];
 let currentUser=null;
 let propertyViewObserver=null;
+const makeAnalyticsUuid=()=>{
+ if(window.crypto&&typeof window.crypto.randomUUID==="function")return window.crypto.randomUUID();
+ if(window.crypto&&typeof window.crypto.getRandomValues==="function"){
+  const bytes=new Uint8Array(16);window.crypto.getRandomValues(bytes);
+  bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;
+  const hex=Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
+  return hex.slice(0,8)+"-"+hex.slice(8,12)+"-"+hex.slice(12,16)+"-"+hex.slice(16,20)+"-"+hex.slice(20);
+ }
+ return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16);});
+};
 const analyticsSessionId=(()=>{
+ let id=makeAnalyticsUuid();
  try{
-  let id=sessionStorage.getItem("golden_analytics_session");
-  if(!id){id=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2));sessionStorage.setItem("golden_analytics_session",id);}
-  return id;
- }catch(_){return crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);}
+  const saved=sessionStorage.getItem("golden_analytics_session");
+  if(saved&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(saved))id=saved;
+  else sessionStorage.setItem("golden_analytics_session",id);
+ }catch(_){}
+ return id;
 })();
 async function recordPageVisit(){
  try{
