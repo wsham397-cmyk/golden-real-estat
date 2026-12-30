@@ -483,6 +483,7 @@ document.querySelectorAll("[data-tab]").forEach(b=>{
  b.addEventListener("click",()=>{
   ["tabProperties","tabAppointments","tabRequests","tabCustomers","tabAnalytics"].forEach(hide);
   show(b.dataset.tab);
+  if(b.dataset.tab==="tabAnalytics")loadAnalytics();
  });
 });
 
@@ -541,7 +542,6 @@ async function loadAdminData(){
  `).join(""):'<div class="empty">لا توجد بيانات زبائن حالياً.</div>';
 
  renderAdminProperties();
- await loadAnalytics();
 }
 
 async function loadAnalytics(){
@@ -556,7 +556,7 @@ async function loadAnalytics(){
   db.from("site_visits").select("id",{count:"exact",head:true}).eq("visit_type","page").gte("created_at",since7),
   db.from("site_visits").select("id",{count:"exact",head:true}).eq("visit_type","page").gte("created_at",since30),
   db.from("site_visits").select("session_id,created_at").eq("visit_type","page").gte("created_at",since30),
-  db.from("property_views").select("property_id,created_at")
+  db.from("property_views").select("property_id,created_at").limit(500)
  ]);
  const failed=[total,week,month,sessions,propertyViews].find(x=>x.error);
  if(failed){box.innerHTML='<div class="notice error">تعذر تحميل الإحصائيات: '+esc(failed.error.message)+'</div>';return;}
