@@ -209,6 +209,7 @@ footer a{color:var(--gold2)}
     <button data-tab="tabAppointments">المعاينات</button>
     <button data-tab="tabRequests">طلبات الخدمات</button>
     <button data-tab="tabCustomers">الزبائن</button>
+    <button data-tab="tabAnalytics">إحصائيات الموقع</button>
    </div>
 
    <div id="tabProperties">
@@ -249,6 +250,7 @@ footer a{color:var(--gold2)}
    <div id="tabAppointments" class="hidden"><h3>طلبات المعاينة</h3><div id="adminAppointments"></div></div>
    <div id="tabRequests" class="hidden"><h3>طلبات الخدمات</h3><div id="adminRequests"></div></div>
    <div id="tabCustomers" class="hidden"><h3>بيانات الزبائن</h3><div id="adminCustomers"></div></div>
+   <div id="tabAnalytics" class="hidden"><h3>إحصائيات الموقع</h3><div id="adminAnalytics"><div class="empty">جارٍ تحميل الإحصائيات...</div></div></div>
   </div>
  </section>
 </main>
@@ -269,6 +271,43 @@ const $=id=>document.getElementById(id);
 
 let properties=[];
 let currentUser=null;
+let propertyViewObserver=null;
+const analyticsSessionId=(()=>{
+ try{
+  let id=sessionStorage.getItem("golden_analytics_session");
+  if(!id){id=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2));sessionStorage.setItem("golden_analytics_session",id);}
+  return id;
+ }catch(_){return crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);}
+})();
+async function recordPageVisit(){
+ try{
+  if(sessionStorage.getItem("golden_page_visit_recorded"))return;
+  const {error}=await db.from("site_visits").insert({session_id:analyticsSessionId,visit_type:"page"});
+  if(error)throw error;
+  sessionStorage.setItem("golden_page_visit_recorded","1");
+ }catch(error){console.warn("تعذر تسجيل زيارة الموقع:",error);}
+}
+function trackPropertyView(id){
+ if(!id)return;
+ const key="golden_property_view_"+String(id);
+ try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,"1");}catch(_){}
+ db.from("property_views").insert({property_id:String(id)}).then(({error})=>{
+  if(error){console.warn("تعذر تسجيل مشاهدة العقار:",error);try{sessionStorage.removeItem(key);}catch(_){}}
+ });
+}
+function observePropertyCards(){
+ if(!("IntersectionObserver" in window))return;
+ if(propertyViewObserver)propertyViewObserver.disconnect();
+ propertyViewObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting&&entry.intersectionRatio>=0.5){
+    trackPropertyView(entry.target.dataset.propertyId);
+    propertyViewObserver.unobserve(entry.target);
+   }
+  });
+ },{threshold:0.5});
+ document.querySelectorAll("#propertiesGrid [data-property-id]").forEach(card=>propertyViewObserver.observe(card));
+}
 
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -315,7 +354,7 @@ function renderProperties(){
  );
 
  $("propertiesGrid").innerHTML=list.length?list.map(p=>`
-  <article class="card property">
+  <article class="card property" data-property-id="${esc(p.id)}">
    ${propImage(p)?`<img src="${esc(propImage(p))}" alt="صورة العقار" loading="lazy">`:
    `<div style="height:190px;background:#29251b;display:grid;place-items:center;color:#d6ad55">المكتب الذهبي</div>`}
    <h3>${esc(propTitle(p))}</h3>
@@ -332,6 +371,7 @@ function renderProperties(){
  const published=properties.filter(p=>p.status==="published");
  $("appointmentProperty").innerHTML='<option value="">اختر العقار</option>'+
   published.map(p=>`<option value="${esc(p.id)}">${esc(propTitle(p))}</option>`).join("");
+ observePropertyCards();
 }
 
 window.chooseAppointment=id=>{
@@ -433,7 +473,7 @@ $("logoutBtn").onclick=async()=>{
 
 document.querySelectorAll("[data-tab]").forEach(b=>{
  b.addEventListener("click",()=>{
-  ["tabProperties","tabAppointments","tabRequests","tabCustomers"].forEach(hide);
+  ["tabProperties","tabAppointments","tabRequests","tabCustomers","tabAnalytics"].forEach(hide);
   show(b.dataset.tab);
  });
 });
@@ -493,6 +533,45 @@ async function loadAdminData(){
  `).join(""):'<div class="empty">لا توجد بيانات زبائن حالياً.</div>';
 
  renderAdminProperties();
+ await loadAnalytics();
+}
+
+async function loadAnalytics(){
+ const box=$("adminAnalytics");
+ if(!currentUser||currentUser.id!==ADMIN_ID)return;
+ box.innerHTML='<div class="empty">جارٍ تحميل الإحصائيات...</div>';
+ const now=Date.now();
+ const since7=new Date(now-7*86400000).toISOString();
+ const since30=new Date(now-30*86400000).toISOString();
+ const [total,week,month,sessions,propertyViews]=await Promise.all([
+  db.from("site_visits").select("id",{count:"exact",head:true}).eq("visit_type","page"),
+  db.from("site_visits").select("id",{count:"exact",head:true}).eq("visit_type","page").gte("created_at",since7),
+  db.from("site_visits").select("id",{count:"exact",head:true}).eq("visit_type","page").gte("created_at",since30),
+  db.from("site_visits").select("session_id,created_at").eq("visit_type","page").gte("created_at",since30),
+  db.from("property_views").select("property_id,created_at")
+ ]);
+ const failed=[total,week,month,sessions,propertyViews].find(x=>x.error);
+ if(failed){box.innerHTML='<div class="notice error">تعذر تحميل الإحصائيات: '+esc(failed.error.message)+'</div>';return;}
+ const unique30=new Set((sessions.data||[]).map(x=>x.session_id)).size;
+ const counts={};
+ (propertyViews.data||[]).forEach(x=>{const k=String(x.property_id);counts[k]=(counts[k]||0)+1;});
+ const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const titles=top.map(([id,count])=>{
+  const p=properties.find(x=>String(x.id)===id);
+  return '<div class="record">'+esc(p?propTitle(p):"عقار")+' — '+count+' مشاهدة</div>';
+ }).join("");
+ box.innerHTML=`
+  <div class="grid">
+   <div class="card"><div class="muted">إجمالي زيارات الموقع</div><div class="price">${total.count||0}</div></div>
+   <div class="card"><div class="muted">زيارات آخر 7 أيام</div><div class="price">${week.count||0}</div></div>
+   <div class="card"><div class="muted">زيارات آخر 30 يوماً</div><div class="price">${month.count||0}</div></div>
+   <div class="card"><div class="muted">زوار مميزون خلال 30 يوماً تقريباً</div><div class="price">${unique30}</div></div>
+   <div class="card"><div class="muted">مشاهدات العقارات</div><div class="price">${(propertyViews.data||[]).length}</div></div>
+  </div>
+  <h3 style="margin-top:22px">أكثر العقارات مشاهدة</h3>
+  ${titles||'<div class="empty">لا توجد مشاهدات للعقارات بعد.</div>'}
+  <p class="small">يُسجَّل زائر الموقع مرة واحدة في جلسة التصفح، وتُسجَّل مشاهدة العقار عند ظهور بطاقة العقار على الشاشة. لا نجمع عناوين IP أو بيانات شخصية لهذا العداد.</p>
+ `;
 }
 
 window.updateAppointmentStatus=async(id,status)=>{
@@ -645,6 +724,7 @@ window.addEventListener("error",e=>console.error("خطأ بالموقع:",e.mess
 window.addEventListener("unhandledrejection",e=>console.error("خطأ بالاتصال:",e.reason));
 
 (async()=>{
+ await recordPageVisit();
  await loadProperties();
  await checkAdmin();
 })();
