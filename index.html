@@ -726,7 +726,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone){
  installButton.addEventListener("click",()=>{installHelp.textContent="افتح هذا الرابط في Safari، ثم اضغط زر المشاركة واختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».";});
 }
 if("serviceWorker" in navigator){
- window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("تعذر تشغيل التخزين المؤقت:",err)));
+ window.addEventListener("load",async()=>{try{const reg=await navigator.serviceWorker.register("./sw.js");await reg.update();}catch(err){console.warn("تعذر تحديث التخزين المؤقت:",err);}});
 }
 window.addEventListener("error",e=>console.error("خطأ بالموقع:",e.message));
 window.addEventListener("unhandledrejection",e=>console.error("خطأ بالاتصال:",e.reason));
