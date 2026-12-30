@@ -204,6 +204,7 @@ footer a{color:var(--gold2)}
   </div>
 
   <div id="adminPanel" class="hidden">
+   <button id="analyticsQuickOpen" class="primary" type="button" style="display:block;width:100%;margin:0 0 14px">فتح إحصائيات الموقع</button>
    <div class="tabs">
     <button data-tab="tabProperties">إدارة العقارات</button>
     <button data-tab="tabAppointments">المعاينات</button>
@@ -470,6 +471,13 @@ $("logoutBtn").onclick=async()=>{
  show("loginBox");
  hide("adminPanel");
 };
+
+$("analyticsQuickOpen").addEventListener("click",()=>{
+ [ "tabProperties","tabAppointments","tabRequests","tabCustomers" ].forEach(hide);
+ show("tabAnalytics");
+ $("tabAnalytics").scrollIntoView({behavior:"smooth",block:"start"});
+ loadAnalytics();
+});
 
 document.querySelectorAll("[data-tab]").forEach(b=>{
  b.addEventListener("click",()=>{
